@@ -34,7 +34,7 @@ android {
     compileSdk 35
 
     defaultConfig {
-        applicationId "com.piggybite.app"
+        applicationId "com.piggybite.finance"
         minSdkVersion 24
         targetSdkVersion 35
         versionCode 2
