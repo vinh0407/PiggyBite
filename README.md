@@ -5,27 +5,55 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/vinh0407/PiggyBite/raw/main/APK/PiggyBite.apk">
-    <img src="https://img.shields.io/badge/Download-PiggyBite%20APK-0E85D4?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" />
+  <a href="https://github.com/vinh0407/PiggyBite/releases/latest">
+    <img src="https://img.shields.io/badge/Download-Latest%20Release-0E85D4?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest Release" />
   </a>
-  <a href="https://github.com/vinh0407/PiggyBite/raw/main/APK/PiggyBite.aab">
-    <img src="https://img.shields.io/badge/Download-Google%20Play%20Bundle%20(AAB)-10B981?style=for-the-badge&logo=googleplay&logoColor=white" alt="Download AAB" />
+  <a href="https://github.com/vinh0407/PiggyBite/releases/latest">
+    <img src="https://img.shields.io/badge/Google%20Play-Bundle%20(AAB)-10B981?style=for-the-badge&logo=googleplay&logoColor=white" alt="Download Google Play Bundle" />
   </a>
 </p>
 
 ---
 
-## Direct Downloads and Artifacts
+## Downloads and Release Verification
 
-Get the latest release binaries:
-- Direct APK Package: [PiggyBite.apk](https://github.com/vinh0407/PiggyBite/raw/main/APK/PiggyBite.apk)
-- Google Play Store Bundle: [PiggyBite.aab](https://github.com/vinh0407/PiggyBite/raw/main/APK/PiggyBite.aab)
-- Privacy Policy: [PRIVACY_POLICY.md](https://github.com/vinh0407/PiggyBite/blob/main/PRIVACY_POLICY.md)
+Official binaries are published only on the
+[GitHub Releases page](https://github.com/vinh0407/PiggyBite/releases/latest).
+Each release contains:
 
-Repository paths:
-- `APK/PiggyBite.apk` (Signed Release APK)
-- `APK/PiggyBite.aab` (Signed Release Bundle)
+- `PiggyBite-vX.Y.Z.apk` — signed release APK
+- `PiggyBite-vX.Y.Z.aab` — Google Play bundle
+- `SHA256SUMS.txt` — SHA-256 checksums for both files
+
+Release binaries are intentionally not committed to this repository.
+
+### Verify the download
+
+Linux/macOS:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
+Windows PowerShell:
+
+```powershell
+Get-FileHash .\PiggyBite-v1.0.1.apk -Algorithm SHA256
+```
+
+Compare the result with the matching line in `SHA256SUMS.txt`.
+
+Every official APK is signed with this certificate:
+
+```text
+SHA-256: 2E:E0:21:0B:9B:D2:22:1F:92:C7:8B:A4:3C:C1:3A:47:6B:42:AE:89:8D:D1:12:5F:A8:E0:8E:77:2B:52:31:04
+```
+
+If the fingerprint does not match, do not install the APK. See
+[RELEASING.md](RELEASING.md) for the signing and incident-response process.
+
 - Application Package ID: `com.piggybite.app`
+- Privacy Policy: [PRIVACY_POLICY.md](PRIVACY_POLICY.md)
 
 ---
 
@@ -136,8 +164,23 @@ Repository paths:
 - Android SDK Platform 35
 - Android Studio Ladybug or later / Gradle 8.11
 
+### Release Signing
+
+Signing credentials are never committed. Configure them locally with one of
+these options:
+
+```powershell
+# Windows: generates android/keystore/piggybite-release.jks
+# and android/keystore.properties (both git-ignored)
+powershell -ExecutionPolicy Bypass -File scripts/generate-release-keystore.ps1
+```
+
+Or copy `android/keystore.properties.example` to
+`android/keystore.properties` and fill in your own keystore values. CI uses the
+`PIGGYBITE_STORE_FILE`, `PIGGYBITE_STORE_PASSWORD`, `PIGGYBITE_KEY_ALIAS`, and
+`PIGGYBITE_KEY_PASSWORD` environment variables instead.
+
 ### Build Instructions
-Clone the repository and build the release binary:
 
 ```bash
 git clone https://github.com/vinh0407/PiggyBite.git
@@ -148,6 +191,9 @@ cd PiggyBite/android
 The compiled release packages will be generated at:
 - APK: `android/app/build/outputs/apk/release/app-release.apk`
 - AAB: `android/app/build/outputs/bundle/release/app-release.aab`
+
+See [RELEASING.md](RELEASING.md) for the CI release process, checksums, and key
+rotation steps.
 
 ---
 

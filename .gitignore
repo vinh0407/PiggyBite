@@ -17,6 +17,17 @@ dist/
 .cache/
 .env*
 .vite/
+
+# Signing secrets - never commit these
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+android/keystore/
+
+# Release binaries are published as GitHub Releases, not committed
+APK/
 vite.config.*.timestamp-*
 *.tsbuildinfo
 *-debug.log*
