@@ -5,11 +5,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/vinh0407/PiggyBite/releases/latest">
-    <img src="https://img.shields.io/badge/Download-Latest%20Release-0E85D4?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest Release" />
+  <a href="https://github.com/vinh0407/PiggyBite/raw/main/APK/PiggyBite-v1.0.1.apk">
+    <img src="https://img.shields.io/badge/Download-PiggyBite%20v1.0.1%20APK-0E85D4?style=for-the-badge&logo=android&logoColor=white" alt="Download APK v1.0.1" />
   </a>
-  <a href="https://github.com/vinh0407/PiggyBite/releases/latest">
-    <img src="https://img.shields.io/badge/Google%20Play-Bundle%20(AAB)-10B981?style=for-the-badge&logo=googleplay&logoColor=white" alt="Download Google Play Bundle" />
+  <a href="https://github.com/vinh0407/PiggyBite/raw/main/APK/PiggyBite.apk">
+    <img src="https://img.shields.io/badge/Download-Latest%20APK-10B981?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest APK" />
   </a>
 </p>
 
@@ -17,8 +17,10 @@
 
 ## Downloads and Release Verification
 
-Official binaries are published only on the
-[GitHub Releases page](https://github.com/vinh0407/PiggyBite/releases/latest).
+Direct package downloads:
+- Release APK v1.0.1: [PiggyBite-v1.0.1.apk](https://github.com/vinh0407/PiggyBite/raw/main/APK/PiggyBite-v1.0.1.apk)
+- Latest Signed APK: [PiggyBite.apk](https://github.com/vinh0407/PiggyBite/raw/main/APK/PiggyBite.apk)
+- GitHub Releases: [Releases Page](https://github.com/vinh0407/PiggyBite/releases/latest)
 Each release contains:
 
 - `PiggyBite-vX.Y.Z.apk` — signed release APK

@@ -26,8 +26,9 @@ dist/
 keystore.properties
 android/keystore/
 
-# Release binaries are published as GitHub Releases, not committed
-APK/
+# Release binaries tracked via Git LFS for direct downloads
+!APK/
+!APK/*.apk
 vite.config.*.timestamp-*
 *.tsbuildinfo
 *-debug.log*
