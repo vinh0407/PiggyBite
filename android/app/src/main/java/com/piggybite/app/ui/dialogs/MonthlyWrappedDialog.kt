@@ -20,11 +20,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Balance
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.LocalAtm
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -113,10 +117,18 @@ fun MonthlyWrappedDialog(
     // Danh hiệu tài chính
     val badgeTitle = remember(savingsRate, totalExpense) {
         when {
-            savingsRate >= 35 -> "🏆 BẬC THẦY TÍCH LŨY"
-            savingsRate in 15..34 -> "🌟 CHI TIÊU THÔNG THÁI"
-            savingsRate in 0..14 -> "⚖️ CÂN BẰNG TÀI CHÍNH"
-            else -> "⚡ CẦN CHÚ Ý CẮT GIẢM"
+            savingsRate >= 35 -> "BẬC THẦY TÍCH LŨY"
+            savingsRate in 15..34 -> "CHI TIÊU THÔNG THÁI"
+            savingsRate in 0..14 -> "CÂN BẰNG TÀI CHÍNH"
+            else -> "CẦN CHÚ Ý CẮT GIẢM"
+        }
+    }
+    val badgeIcon = remember(savingsRate) {
+        when {
+            savingsRate >= 35 -> Icons.Default.EmojiEvents
+            savingsRate in 15..34 -> Icons.Default.Star
+            savingsRate in 0..14 -> Icons.Default.Balance
+            else -> Icons.Default.Warning
         }
     }
     val badgeSubtitle = remember(savingsRate) {
@@ -142,7 +154,7 @@ fun MonthlyWrappedDialog(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(28.dp))
-                    .border(1.dp, Color(0xFF38BDF8).copy(alpha = 0.35f), RoundedCornerShape(28.dp)),
+                    .border(1.dp, Color(0xFF34D399).copy(alpha = 0.35f), RoundedCornerShape(28.dp)),
                 color = Color(0xFF0A1120)
             ) {
                 Column(
@@ -162,7 +174,7 @@ fun MonthlyWrappedDialog(
                             Icon(
                                 imageVector = Icons.Default.AutoAwesome,
                                 contentDescription = null,
-                                tint = Color(0xFF38BDF8),
+                                tint = Color(0xFF34D399),
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
@@ -170,7 +182,7 @@ fun MonthlyWrappedDialog(
                                 text = "PIGGYBITE WRAPPED",
                                 fontSize = 11.5.sp,
                                 fontWeight = FontWeight.ExtraBold,
-                                color = Color(0xFF38BDF8),
+                                color = Color(0xFF34D399),
                                 letterSpacing = 1.2.sp
                             )
                         }
@@ -210,13 +222,22 @@ fun MonthlyWrappedDialog(
                         contentAlignment = Alignment.Center
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(
-                                text = badgeTitle,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = Color.White,
-                                letterSpacing = 0.5.sp
-                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = badgeIcon,
+                                    contentDescription = null,
+                                    tint = Color(0xFFFDE047),
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text(
+                                    text = badgeTitle,
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = Color.White,
+                                    letterSpacing = 0.5.sp
+                                )
+                            }
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
                                 text = badgeSubtitle,
@@ -329,13 +350,13 @@ fun MonthlyWrappedDialog(
                                 modifier = Modifier
                                     .size(42.dp)
                                     .clip(CircleShape)
-                                    .background(Color(0xFF38BDF8).copy(alpha = 0.2f)),
+                                    .background(Color(0xFF34D399).copy(alpha = 0.2f)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.CalendarMonth,
                                     contentDescription = null,
-                                    tint = Color(0xFF38BDF8),
+                                    tint = Color(0xFF34D399),
                                     modifier = Modifier.size(22.dp)
                                 )
                             }
@@ -365,13 +386,13 @@ fun MonthlyWrappedDialog(
                     Button(
                         onClick = {
                             val shareText = """
-                                📊 PIGGYBITE WRAPPED • $monthTitle
-                                🏆 Danh hiệu: $badgeTitle
-                                📈 Tỷ lệ tiết kiệm: $savingsRate%
-                                🍽️ Chi nhiều nhất: ${topCategory?.key ?: "N/A"} (${Formatters.formatMoney(topCategory?.value?.sumOf { it.amount } ?: 0L)})
-                                📅 Ngày chi đỉnh điểm: ${topExpenseDay?.key ?: "N/A"}
-                                💵 Tổng thu: +${Formatters.formatMoney(totalIncome)}
-                                💸 Tổng chi: -${Formatters.formatMoney(totalExpense)}
+                                PIGGYBITE WRAPPED • $monthTitle
+                                - Danh hiệu: $badgeTitle
+                                - Tỷ lệ tiết kiệm: $savingsRate%
+                                - Chi nhiều nhất: ${topCategory?.key ?: "N/A"} (${Formatters.formatMoney(topCategory?.value?.sumOf { it.amount } ?: 0L)})
+                                - Ngày chi đỉnh điểm: ${topExpenseDay?.key ?: "N/A"}
+                                - Tổng thu: +${Formatters.formatMoney(totalIncome)}
+                                - Tổng chi: -${Formatters.formatMoney(totalExpense)}
                                 ---
                                 Quản lý tài chính cá nhân an toàn, 100% Offline với PiggyBite!
                             """.trimIndent()

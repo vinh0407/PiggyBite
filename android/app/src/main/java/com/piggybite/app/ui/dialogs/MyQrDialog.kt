@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -26,11 +27,14 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.AddPhotoAlternate
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -78,9 +82,9 @@ fun MyQrDialog(
     val isDark = LocalIsDarkMode.current
     var selectedAccount by remember { mutableStateOf(accounts.firstOrNull()) }
 
-    // Launcher to pick image from photo gallery
+    // Launcher to pick image from system photo picker
     val galleryLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.GetContent()
+        contract = ActivityResultContracts.PickVisualMedia()
     ) { uri: Uri? ->
         if (uri != null && selectedAccount != null) {
             val acc = selectedAccount!!
@@ -127,14 +131,16 @@ fun MyQrDialog(
                         )
                     }
 
-                    Box(
-                        modifier = Modifier
-                            .size(28.dp)
-                            .clip(CircleShape)
-                            .clickable { onDismiss() },
-                        contentAlignment = Alignment.Center
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.size(44.dp)
                     ) {
-                        Text(text = "✕", fontSize = 16.sp, color = TextMuted)
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = "Đóng",
+                            tint = TextMuted,
+                            modifier = Modifier.size(20.dp)
+                        )
                     }
                 }
 
@@ -148,7 +154,12 @@ fun MyQrDialog(
                         contentAlignment = Alignment.Center
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(text = "🏦", fontSize = 42.sp)
+                            Icon(
+                                imageVector = Icons.Default.AccountBalance,
+                                contentDescription = null,
+                                tint = TextMuted,
+                                modifier = Modifier.size(44.dp)
+                            )
                             Spacer(modifier = Modifier.height(12.dp))
                             Text(
                                 text = "Chưa có tài khoản ngân hàng nào",
@@ -260,7 +271,7 @@ fun MyQrDialog(
                                 if (isDark) DarkButtonBorder else Color.Transparent,
                                 RoundedCornerShape(12.dp)
                             )
-                            .clickable { galleryLauncher.launch("image/*") }
+                            .clickable { galleryLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                             .padding(horizontal = 14.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -287,7 +298,7 @@ fun MyQrDialog(
                             .clip(RoundedCornerShape(20.dp))
                             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
                             .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(20.dp))
-                            .clickable { galleryLauncher.launch("image/*") }
+                            .clickable { galleryLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                             .padding(20.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -333,7 +344,7 @@ fun MyQrDialog(
                     Spacer(modifier = Modifier.height(12.dp))
 
                     Button(
-                        onClick = { galleryLauncher.launch("image/*") },
+                        onClick = { galleryLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(48.dp),
@@ -352,9 +363,19 @@ fun MyQrDialog(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                if (currentAcc != null && currentAcc.accountNumber.isNotBlank()) {
+                if (currentAcc != null) {
+                    val footerText = if (currentAcc.bankId != "cash" &&
+                        currentAcc.accountNumber.isNotBlank() &&
+                        !currentAcc.accountNumber.equals(currentAcc.bankName, ignoreCase = true)
+                    ) {
+                        "STK: ${currentAcc.accountNumber} • ${currentAcc.bankName}"
+                    } else if (currentAcc.bankId == "cash") {
+                        "Ví tiền mặt"
+                    } else {
+                        currentAcc.bankName
+                    }
                     Text(
-                        text = "STK: ${currentAcc.accountNumber} • ${currentAcc.bankName}",
+                        text = footerText,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface

@@ -210,7 +210,7 @@ fun ReportsScreen(
             .background(MaterialTheme.colorScheme.background)
             .padding(horizontal = 20.dp, vertical = 12.dp)
     ) {
-        // Top Header + Segmented Control
+        // Top Header: Title + Wrapped Pill (Row 1), Full-Width Segmented Control (Row 2)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -220,104 +220,106 @@ fun ReportsScreen(
                 Text(
                     text = "Báo cáo tài chính",
                     fontSize = 22.sp,
-                    fontWeight = FontWeight.ExtraBold,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = (-0.4).sp,
                     color = MaterialTheme.colorScheme.onBackground
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = monthDisplayTitle,
-                    fontSize = 12.sp,
+                    fontSize = 12.5.sp,
                     color = if (isDark) DarkTextMuted else TextMuted
                 )
             }
 
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                // Button Mở Wrapped Tổng kết tháng
-                Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (isDark) Color(0xFF1E293B) else Color(0xFFE0F2FE))
-                        .border(1.dp, if (isDark) Color(0xFF334155) else Color(0xFFBAE6FD), RoundedCornerShape(12.dp))
-                        .clickable { onOpenMonthlyWrapped() }
-                        .padding(horizontal = 9.dp, vertical = 7.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "✨ Wrapped",
-                        fontSize = 11.5.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (isDark) Color(0xFF38BDF8) else PiggyPrimary
-                    )
-                }
-
-                Spacer(modifier = Modifier.width(8.dp))
-
-                // Segmented Control (Figma: segmented-control)
-                Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(if (isDark) PiggySurfaceSoftDark else PiggySurfaceSoftLight)
-                        .border(1.dp, if (isDark) PiggyBorderDark else PiggyBorderLight, RoundedCornerShape(14.dp))
-                        .padding(3.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                val isOverview = activeSubTab == ReportTab.OVERVIEW
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(
-                            if (isOverview) (if (isDark) PiggySurfaceDark else PiggySurfaceLight) else Color.Transparent
-                        )
-                        .clickable { activeSubTab = ReportTab.OVERVIEW }
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Default.PieChart,
-                            contentDescription = null,
-                            tint = if (isOverview) PiggyPrimary else (if (isDark) DarkTextMuted else TextMuted),
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = "Tổng quan",
-                            fontSize = 11.5.sp,
-                            fontWeight = if (isOverview) FontWeight.Bold else FontWeight.Medium,
-                            color = if (isOverview) PiggyPrimary else (if (isDark) DarkTextMuted else TextMuted)
-                        )
-                    }
-                }
-
-                val isCal = activeSubTab == ReportTab.CALENDAR
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(
-                            if (isCal) (if (isDark) PiggySurfaceDark else PiggySurfaceLight) else Color.Transparent
-                        )
-                        .clickable { activeSubTab = ReportTab.CALENDAR }
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Default.CalendarMonth,
-                            contentDescription = null,
-                            tint = if (isCal) PiggyPrimary else (if (isDark) DarkTextMuted else TextMuted),
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = "Lịch chi tiêu",
-                            fontSize = 11.5.sp,
-                            fontWeight = if (isCal) FontWeight.Bold else FontWeight.Medium,
-                            color = if (isCal) PiggyPrimary else (if (isDark) DarkTextMuted else TextMuted)
-                        )
-                    }
-                }
+            // Button Mở Wrapped Tổng kết tháng (Obsidian / Jade Luxury Pill)
+            Row(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(if (isDark) PiggyPrimarySoftDark else Color(0xFF141615))
+                    .border(0.8.dp, if (isDark) PiggyBorderDark else Color(0xFF141615), CircleShape)
+                    .clickable { onOpenMonthlyWrapped() }
+                    .padding(horizontal = 14.dp, vertical = 9.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Wrapped",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (isDark) Color(0xFF34D399) else Color.White
+                )
             }
         }
+
+        Spacer(modifier = Modifier.height(14.dp))
+
+        // Full-width iOS Segmented Control (42dp+ comfortable thumb target)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(if (isDark) PiggySurfaceSoftDark else PiggySurfaceSoftLight)
+                .border(0.8.dp, if (isDark) PiggyBorderDark else PiggyBorderLight, RoundedCornerShape(16.dp))
+                .padding(4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            val isOverview = activeSubTab == ReportTab.OVERVIEW
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(
+                        if (isOverview) (if (isDark) PiggySurfaceDark else PiggySurfaceLight) else Color.Transparent
+                    )
+                    .clickable { activeSubTab = ReportTab.OVERVIEW }
+                    .padding(vertical = 10.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Default.PieChart,
+                        contentDescription = null,
+                        tint = if (isOverview) MaterialTheme.colorScheme.onSurface else (if (isDark) DarkTextMuted else TextMuted),
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "Tổng quan",
+                        fontSize = 13.sp,
+                        fontWeight = if (isOverview) FontWeight.Bold else FontWeight.Medium,
+                        color = if (isOverview) MaterialTheme.colorScheme.onSurface else (if (isDark) DarkTextMuted else TextMuted)
+                    )
+                }
+            }
+
+            val isCal = activeSubTab == ReportTab.CALENDAR
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(
+                        if (isCal) (if (isDark) PiggySurfaceDark else PiggySurfaceLight) else Color.Transparent
+                    )
+                    .clickable { activeSubTab = ReportTab.CALENDAR }
+                    .padding(vertical = 10.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Default.CalendarMonth,
+                        contentDescription = null,
+                        tint = if (isCal) MaterialTheme.colorScheme.onSurface else (if (isDark) DarkTextMuted else TextMuted),
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "Lịch chi tiêu",
+                        fontSize = 13.sp,
+                        fontWeight = if (isCal) FontWeight.Bold else FontWeight.Medium,
+                        color = if (isCal) MaterialTheme.colorScheme.onSurface else (if (isDark) DarkTextMuted else TextMuted)
+                    )
+                }
+            }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -442,18 +444,18 @@ fun ReportsScreen(
                                             modifier = Modifier
                                                 .width(44.dp)
                                                 .height(52.dp)
-                                                .clip(RoundedCornerShape(11.dp))
+                                                .clip(RoundedCornerShape(12.dp))
                                                 .background(
-                                                    if (isSelected) PiggyPrimary
-                                                    else if (hasExpense) (if (isDark) Color(0xFF142436) else Color(0xFFEAF6FF))
+                                                    if (isSelected) (if (isDark) PiggyPrimary else Color(0xFF141615))
+                                                    else if (hasExpense) (if (isDark) PiggyPrimarySoftDark else PiggyPrimarySoftLight)
                                                     else Color.Transparent
                                                 )
                                                 .border(
-                                                    1.dp,
-                                                    if (isSelected) PiggyPrimary
-                                                    else if (hasExpense) (if (isDark) Color(0xFF1E3A5F) else Color(0xFFBAE6FD))
-                                                    else (if (isDark) Color(0xFF141F2E) else Color(0xFFF1F5F9)),
-                                                    RoundedCornerShape(11.dp)
+                                                    0.8.dp,
+                                                    if (isSelected) (if (isDark) PiggyPrimary else Color(0xFF141615))
+                                                    else if (hasExpense) (if (isDark) Color(0xFF1F4739) else Color(0xFFBDE3D2))
+                                                    else (if (isDark) PiggyBorderDark else PiggyBorderLight),
+                                                    RoundedCornerShape(12.dp)
                                                 )
                                                 .clickable { selectedDay = dayNum }
                                                 .padding(4.dp),
@@ -471,7 +473,7 @@ fun ReportsScreen(
                                                     Text(
                                                         text = formatCompactK(dayExpense),
                                                         fontSize = 9.sp,
-                                                        color = if (isSelected) Color(0xFFDCEFFF) else PiggyPrimary,
+                                                        color = if (isSelected) Color(0xFF5CE1B8) else PiggyPrimary,
                                                         fontWeight = FontWeight.Bold
                                                     )
                                                 }

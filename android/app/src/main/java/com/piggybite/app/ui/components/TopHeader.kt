@@ -27,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -35,17 +34,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.piggybite.app.R
-import com.piggybite.app.ui.theme.DarkCardBackground
-import com.piggybite.app.ui.theme.DarkCardBorder
-import com.piggybite.app.ui.theme.DarkTextMain
 import com.piggybite.app.ui.theme.DarkTextMuted
-import com.piggybite.app.ui.theme.LocalIsDarkMode
 import com.piggybite.app.ui.theme.PiggyAmber
 import com.piggybite.app.ui.theme.PiggyBorderDark
 import com.piggybite.app.ui.theme.PiggyBorderLight
-import com.piggybite.app.ui.theme.PiggyPrimary
+import com.piggybite.app.ui.theme.PiggyGreen
 import com.piggybite.app.ui.theme.PiggySurfaceDark
 import com.piggybite.app.ui.theme.PiggySurfaceLight
+import com.piggybite.app.ui.theme.PiggyTextDark
+import com.piggybite.app.ui.theme.PiggyTextLight
 import com.piggybite.app.ui.theme.TextMuted
 import com.piggybite.app.util.Formatters
 
@@ -58,29 +55,28 @@ fun TopHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 12.dp),
+            .padding(horizontal = 20.dp, vertical = 14.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // App Identity Brand Mark + Greetings & Date
+        // Brand Logo + Editorial Date
         Row(
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Brand Squircle Mark with custom Logo on white background
             Box(
                 modifier = Modifier
                     .size(42.dp)
                     .shadow(
-                        elevation = 4.dp,
-                        shape = RoundedCornerShape(13.dp),
-                        spotColor = Color.Black.copy(alpha = 0.08f)
+                        elevation = 2.dp,
+                        shape = RoundedCornerShape(14.dp),
+                        spotColor = Color.Black.copy(alpha = 0.06f)
                     )
-                    .clip(RoundedCornerShape(13.dp))
+                    .clip(RoundedCornerShape(14.dp))
                     .background(Color.White)
                     .border(
-                        width = 1.dp,
+                        width = 0.8.dp,
                         color = if (isDarkMode) PiggyBorderDark else PiggyBorderLight,
-                        shape = RoundedCornerShape(13.dp)
+                        shape = RoundedCornerShape(14.dp)
                     )
                     .padding(4.dp),
                 contentAlignment = Alignment.Center
@@ -93,39 +89,39 @@ fun TopHeader(
                 )
             }
 
-            Spacer(modifier = Modifier.width(11.dp))
+            Spacer(modifier = Modifier.width(12.dp))
 
             Column {
                 Text(
                     text = "PiggyBite",
-                    fontSize = 17.5.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = (-0.4).sp,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = (-0.5).sp,
                     color = MaterialTheme.colorScheme.onBackground
                 )
                 Text(
                     text = Formatters.getVietnameseTodayString(),
-                    fontSize = 11.5.sp,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Normal,
                     color = if (isDarkMode) DarkTextMuted else TextMuted
                 )
             }
         }
 
-        // Top Actions (Dark Mode Toggle + Profile Avatar)
+        // Minimal iOS Circular Action Buttons
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            // Dark / Light Mode Button
             Box(
                 modifier = Modifier
-                    .size(42.dp)
-                    .clip(RoundedCornerShape(13.dp))
+                    .size(40.dp)
+                    .clip(CircleShape)
                     .background(if (isDarkMode) PiggySurfaceDark else PiggySurfaceLight)
                     .border(
-                        1.dp,
+                        0.8.dp,
                         if (isDarkMode) PiggyBorderDark else PiggyBorderLight,
-                        RoundedCornerShape(13.dp)
+                        CircleShape
                     )
                     .clickable { onToggleDarkMode() },
                 contentAlignment = Alignment.Center
@@ -133,21 +129,20 @@ fun TopHeader(
                 Icon(
                     imageVector = if (isDarkMode) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
                     contentDescription = "Đổi giao diện",
-                    tint = if (isDarkMode) PiggyAmber else PiggyPrimary,
-                    modifier = Modifier.size(22.dp)
+                    tint = if (isDarkMode) PiggyAmber else PiggyTextLight,
+                    modifier = Modifier.size(20.dp)
                 )
             }
 
-            // Notification Bell (Bản cũ: Mở thông báo số dư & Huấn luyện AI)
             Box(
                 modifier = Modifier
-                    .size(42.dp)
-                    .clip(RoundedCornerShape(13.dp))
+                    .size(40.dp)
+                    .clip(CircleShape)
                     .background(if (isDarkMode) PiggySurfaceDark else PiggySurfaceLight)
                     .border(
-                        1.dp,
+                        0.8.dp,
                         if (isDarkMode) PiggyBorderDark else PiggyBorderLight,
-                        RoundedCornerShape(13.dp)
+                        CircleShape
                     )
                     .clickable { onOpenNotificationSimulator() },
                 contentAlignment = Alignment.Center
@@ -155,17 +150,17 @@ fun TopHeader(
                 Icon(
                     imageVector = Icons.Outlined.Notifications,
                     contentDescription = "Thông báo biến động số dư",
-                    tint = if (isDarkMode) Color(0xFF38BDF8) else PiggyPrimary,
-                    modifier = Modifier.size(22.dp)
+                    tint = if (isDarkMode) PiggyTextDark else PiggyTextLight,
+                    modifier = Modifier.size(20.dp)
                 )
-                // Pulse dot indicator
+                // Subtle Jade Active Dot
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(6.dp)
-                        .size(8.dp)
+                        .padding(top = 8.dp, end = 8.dp)
+                        .size(7.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFF22C55E))
+                        .background(PiggyGreen)
                 )
             }
         }

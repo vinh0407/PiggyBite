@@ -27,6 +27,7 @@ import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -85,6 +86,7 @@ enum class NotificationFilter {
 @Composable
 fun NotificationSimulatorDialog(
     notifications: List<ReceivedNotification>,
+    hasNotificationAccess: Boolean = false,
     onDismiss: () -> Unit,
     onProcessText: (String) -> Unit,
     onClearAll: () -> Unit,
@@ -172,12 +174,33 @@ fun NotificationSimulatorDialog(
                 Spacer(modifier = Modifier.height(14.dp))
 
                 // Service Status Box & Permission button
+                val statusBg = if (hasNotificationAccess) {
+                    if (isDark) DarkIncomeBg else Color(0xFFF0FDF4)
+                } else {
+                    if (isDark) Color(0xFF2D220A) else Color(0xFFFFFBEB)
+                }
+                val statusBorder = if (hasNotificationAccess) {
+                    if (isDark) DarkIncomeBorder else Color(0xFFBBF7D0)
+                } else {
+                    if (isDark) Color(0xFF92400E) else Color(0xFFFDE68A)
+                }
+                val statusDotColor = if (hasNotificationAccess) {
+                    if (isDark) DarkIncomeText else Color(0xFF16A34A)
+                } else {
+                    Color(0xFFF59E0B)
+                }
+                val statusTextColor = if (hasNotificationAccess) {
+                    if (isDark) DarkIncomeText else Color(0xFF166534)
+                } else {
+                    if (isDark) Color(0xFFFBBF24) else Color(0xFF92400E)
+                }
+
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
-                        .background(if (isDark) DarkIncomeBg else Color(0xFFF0FDF4))
-                        .border(1.dp, if (isDark) DarkIncomeBorder else Color(0xFFBBF7D0), RoundedCornerShape(14.dp))
+                        .background(statusBg)
+                        .border(1.dp, statusBorder, RoundedCornerShape(14.dp))
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
@@ -190,19 +213,23 @@ fun NotificationSimulatorDialog(
                             modifier = Modifier
                                 .size(8.dp)
                                 .clip(CircleShape)
-                                .background(if (isDark) DarkIncomeText else Color(0xFF16A34A))
+                                .background(statusDotColor)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Lắng nghe SMS & biến động số dư: Sẵn sàng",
+                            text = if (hasNotificationAccess) {
+                                "Lắng nghe SMS & biến động số dư: Đang hoạt động"
+                            } else {
+                                "Chưa cấp quyền đọc thông báo ngân hàng"
+                            },
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = if (isDark) DarkIncomeText else Color(0xFF166534)
+                            color = statusTextColor
                         )
                     }
 
                     Text(
-                        text = "Cài đặt ›",
+                        text = if (hasNotificationAccess) "Cài đặt ›" else "Cấp quyền ›",
                         fontSize = 11.5.sp,
                         fontWeight = FontWeight.Bold,
                         color = if (isDark) DarkTitleBlue else SkyBluePrimary,
@@ -229,7 +256,7 @@ fun NotificationSimulatorDialog(
                         NotificationFilter.ALL to "Tất cả (${notifications.size})",
                         NotificationFilter.INCOME to "+ Nhận ($incomeCount)",
                         NotificationFilter.EXPENSE to "- Chuyển ($expenseCount)",
-                        NotificationFilter.PROMO to "📢 Tin rác ($promoCount)"
+                        NotificationFilter.PROMO to "Tin rác ($promoCount)"
                     )
 
                     tabs.forEach { (filter, label) ->
@@ -286,7 +313,12 @@ fun NotificationSimulatorDialog(
                                     .padding(vertical = 40.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
-                                Text(text = "📭", fontSize = 40.sp)
+                                Icon(
+                                    imageVector = Icons.Default.NotificationsNone,
+                                    contentDescription = null,
+                                    tint = TextMuted,
+                                    modifier = Modifier.size(44.dp)
+                                )
                                 Spacer(modifier = Modifier.height(10.dp))
                                 Text(
                                     text = "Không có thông báo nào trong mục này",
@@ -427,7 +459,7 @@ private fun NotificationItemCard(
     val badgeLabel = when (notif.category) {
         NotificationCategory.INCOME -> "+ Tiền vào"
         NotificationCategory.EXPENSE -> "- Tiền ra"
-        NotificationCategory.PROMO_OR_ADS -> "📢 Quảng cáo / Bỏ qua"
+        NotificationCategory.PROMO_OR_ADS -> "Quảng cáo / Bỏ qua"
     }
 
     Column(

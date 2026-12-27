@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Backup
+import androidx.compose.material.icons.filled.Coffee
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Fingerprint
@@ -131,25 +132,25 @@ fun SettingsScreen(
             }
         }
 
-        // Direct Download APK Button (Figma: quick download)
+        // Direct Download APK Button (Quiet Luxury Matte Obsidian Card)
         item {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(PiggyPrimary)
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(if (isDark) PiggyPrimary else Color(0xFF141615))
                     .clickable {
                         try {
                             val intent = Intent(
                                 Intent.ACTION_VIEW,
-                                Uri.parse("https://github.com/vinh0407/PiggyBite/raw/main/APK/PiggyBite.apk")
+                                Uri.parse("https://github.com/vinh0407/PiggyBite/raw/main/APK/PiggyBite-v1.0.1.apk")
                             )
                             context.startActivity(intent)
                         } catch (e: Exception) {
                             Toast.makeText(context, "Không thể mở liên kết: ${e.message}", Toast.LENGTH_SHORT).show()
                         }
                     }
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                    .padding(horizontal = 18.dp, vertical = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -160,18 +161,18 @@ fun SettingsScreen(
                         tint = Color.White,
                         modifier = Modifier.size(20.dp)
                     )
-                    Spacer(modifier = Modifier.width(10.dp))
+                    Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
                             text = "Tải bản APK Release mới nhất",
-                            fontSize = 13.5.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold,
                             color = Color.White
                         )
                         Text(
                             text = "Cập nhật trực tiếp từ GitHub LFS",
-                            fontSize = 10.5.sp,
-                            color = Color(0xFFDCEFFF)
+                            fontSize = 11.sp,
+                            color = Color.White.copy(alpha = 0.72f)
                         )
                     }
                 }
@@ -236,15 +237,17 @@ fun SettingsScreen(
                 Box(modifier = Modifier.fillMaxWidth().height(0.6.dp).background(if (isDark) PiggyBorderDark else PiggyBorderLight))
                 Spacer(modifier = Modifier.height(10.dp))
 
-                // Row 1: Thông báo biến động số dư
+                // Row 1: Thông báo biến động số dư (Full-row clickable)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 4.dp),
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable { autoNotifyAlert = !autoNotifyAlert }
+                        .padding(vertical = 8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
                         Text(
                             text = "Nhận diện biến động số dư",
                             fontSize = 13.5.sp,
@@ -265,20 +268,22 @@ fun SettingsScreen(
                             checkedThumbColor = Color.White,
                             checkedTrackColor = PiggyPrimary,
                             uncheckedThumbColor = Color.White,
-                            uncheckedTrackColor = if (isDark) Color(0xFF2A3A50) else Color(0xFFCBD4DF)
+                            uncheckedTrackColor = if (isDark) PiggyBorderDark else PiggyBorderLight
                         )
                     )
                 }
 
-                // Row 2: Ẩn số dư khi mở ứng dụng
+                // Row 2: Ẩn số dư khi mở ứng dụng (Full-row clickable)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 4.dp),
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable { hideBalanceOnOpen = !hideBalanceOnOpen }
+                        .padding(vertical = 8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
                         Text(
                             text = "Ẩn số dư khi mở ứng dụng",
                             fontSize = 13.5.sp,
@@ -299,20 +304,22 @@ fun SettingsScreen(
                             checkedThumbColor = Color.White,
                             checkedTrackColor = PiggyPrimary,
                             uncheckedThumbColor = Color.White,
-                            uncheckedTrackColor = if (isDark) Color(0xFF2A3A50) else Color(0xFFCBD4DF)
+                            uncheckedTrackColor = if (isDark) PiggyBorderDark else PiggyBorderLight
                         )
                     )
                 }
 
-                // Row 3: Khóa bảo vệ sinh trắc học (Vân tay / Face ID)
+                // Row 3: Khóa bảo vệ sinh trắc học (Full-row clickable)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 4.dp),
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable { onToggleBiometric(!isBiometricEnabled) }
+                        .padding(vertical = 8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
                         Text(
                             text = "Khóa vân tay / Sinh trắc học",
                             fontSize = 13.5.sp,
@@ -333,7 +340,7 @@ fun SettingsScreen(
                             checkedThumbColor = Color.White,
                             checkedTrackColor = PiggyPrimary,
                             uncheckedThumbColor = Color.White,
-                            uncheckedTrackColor = if (isDark) Color(0xFF2A3A50) else Color(0xFFCBD4DF)
+                            uncheckedTrackColor = if (isDark) PiggyBorderDark else PiggyBorderLight
                         )
                     )
                 }
@@ -609,7 +616,7 @@ fun SettingsScreen(
 
                 Box(modifier = Modifier.fillMaxWidth().height(0.6.dp).background(if (isDark) PiggyBorderDark else PiggyBorderLight))
 
-                // Link: Ủng hộ tác giả ☕
+                // Link: Ủng hộ tác giả
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -618,18 +625,38 @@ fun SettingsScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column {
-                        Text(
-                            text = "Ủng hộ tác giả một ly cà phê ☕",
-                            fontSize = 13.5.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = "Chạm để xem mã QR nhận ủng hộ duy trì app",
-                            fontSize = 11.sp,
-                            color = PiggyPrimary
-                        )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(32.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(if (isDark) Color(0xFF332418) else Color(0xFFFBF1E7)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Coffee,
+                                contentDescription = null,
+                                tint = Color(0xFFC8742B),
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Column {
+                            Text(
+                                text = "Ủng hộ tác giả một ly cà phê",
+                                fontSize = 13.5.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = "Chạm để xem mã QR nhận ủng hộ duy trì app",
+                                fontSize = 11.sp,
+                                color = PiggyPrimary
+                            )
+                        }
                     }
 
                     Icon(

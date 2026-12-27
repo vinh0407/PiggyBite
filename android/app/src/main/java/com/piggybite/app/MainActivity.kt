@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.fragment.app.FragmentActivity
 import androidx.compose.foundation.background
@@ -112,6 +113,7 @@ fun MainAppContent(
 
     var isAppUnlocked by remember { mutableStateOf(!isBiometricEnabled) }
     var activeTab by remember { mutableStateOf(NavTab.HOME) }
+    var showWalletManager by remember { mutableStateOf(false) }
     var toastEvent by remember { mutableStateOf<NotificationEvent?>(null) }
 
     // Dialogs state
@@ -146,7 +148,7 @@ fun MainAppContent(
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var hasNotificationAccess by remember { mutableStateOf(NotificationAccessHelper.isGranted(context)) }
-    var accessPromptDismissed by remember { mutableStateOf(false) }
+    var accessPromptDismissed by remember { mutableStateOf(repository.isNotificationPromptDismissed()) }
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
@@ -208,13 +210,23 @@ fun MainAppContent(
         return
     }
 
+    BackHandler(enabled = showWalletManager) {
+        showWalletManager = false
+    }
+    BackHandler(enabled = !showWalletManager && activeTab != NavTab.HOME) {
+        activeTab = NavTab.HOME
+    }
+
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
             // Floating Pill Shaped Navigation Bar (Nếp style with 5 tabs)
             BottomNavBar(
                 currentTab = activeTab,
-                onTabSelected = { activeTab = it },
+                onTabSelected = {
+                    showWalletManager = false
+                    activeTab = it
+                },
                 onScanQrClick = {
                     qrInitialStep = QrPaymentStep.SCAN_CAMERA
                     showQrPaymentDialog = true
@@ -228,7 +240,23 @@ fun MainAppContent(
                 .background(MaterialTheme.colorScheme.background)
                 .padding(innerPadding)
         ) {
-            when (activeTab) {
+            if (showWalletManager) {
+                WalletScreen(
+                    accounts = accounts,
+                    totalBalance = totalBalance,
+                    isBalanceHidden = isBalanceHidden,
+                    onToggleHideBalance = { repository.toggleBalanceVisibility() },
+                    onAddBank = {
+                        accountToEdit = null
+                        showAddBankDialog = true
+                    },
+                    onEditAccount = { acc ->
+                        accountToEdit = acc
+                        showAddBankDialog = true
+                    },
+                    onBack = { showWalletManager = false }
+                )
+            } else when (activeTab) {
                 NavTab.HOME -> {
                     HomeScreen(
                         todayExpense = todayExpense,
@@ -260,7 +288,7 @@ fun MainAppContent(
                             accountToEdit = acc
                             showAddBankDialog = true
                         },
-                        onManageAllWallets = { activeTab = NavTab.REPORTS },
+                        onManageAllWallets = { showWalletManager = true },
                         onSeeAllTransactions = { activeTab = NavTab.HISTORY }
                     )
                 }
@@ -304,7 +332,7 @@ fun MainAppContent(
                             accountToEdit = acc
                             showAddBankDialog = true
                         },
-                        onManageAllWallets = { activeTab = NavTab.REPORTS },
+                        onManageAllWallets = { showWalletManager = true },
                         onSeeAllTransactions = { activeTab = NavTab.HISTORY }
                     )
                 }
@@ -447,6 +475,7 @@ fun MainAppContent(
     if (showNotificationSimulator) {
         NotificationSimulatorDialog(
             notifications = receivedNotifications,
+            hasNotificationAccess = hasNotificationAccess,
             onDismiss = { showNotificationSimulator = false },
             onProcessText = { text ->
                 repository.processBankNotification(text)
@@ -503,10 +532,14 @@ fun MainAppContent(
     if (!hasNotificationAccess && !accessPromptDismissed) {
         NotificationAccessDialog(
             onOpenSettings = {
+                repository.setNotificationPromptDismissed(true)
                 accessPromptDismissed = true
                 NotificationAccessHelper.openSettings(context)
             },
-            onDismiss = { accessPromptDismissed = true }
+            onDismiss = {
+                repository.setNotificationPromptDismissed(true)
+                accessPromptDismissed = true
+            }
         )
     }
 }

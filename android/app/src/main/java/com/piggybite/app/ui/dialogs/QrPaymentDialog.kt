@@ -110,6 +110,7 @@ fun QrPaymentDialog(
     // Dữ liệu trống hoàn toàn (Xóa toàn bộ dữ liệu mẫu có sẵn)
     var receiverName by remember { mutableStateOf("") }
     var receiverBank by remember { mutableStateOf(BankDirectory.ALL_BANKS[0]) }
+    var hasSelectedBank by remember { mutableStateOf(false) }
     var receiverAccNum by remember { mutableStateOf("") }
     var amountValue by remember { mutableStateOf(0L) }
     var amountText by remember { mutableStateOf("") }
@@ -148,6 +149,7 @@ fun QrPaymentDialog(
             receiverName = ""
             amountValue = 0L
             amountText = ""
+            hasSelectedBank = false
             return
         }
 
@@ -155,6 +157,7 @@ fun QrPaymentDialog(
         val foundBank = BankDirectory.findBankByKeyword(raw)
         if (foundBank != null) {
             receiverBank = foundBank
+            hasSelectedBank = true
         }
 
         // 2. Tách Số tài khoản (chuỗi số liên tiếp từ 6 - 19 chữ số)
@@ -202,7 +205,10 @@ fun QrPaymentDialog(
                 CameraQrScannerView(
                     onQrCodeDetected = { rawText ->
                         val parsed = VietQrParser.parse(rawText)
-                        if (parsed.bank != null) receiverBank = parsed.bank
+                        if (parsed.bank != null) {
+                            receiverBank = parsed.bank
+                            hasSelectedBank = true
+                        }
                         if (!parsed.accountNumber.isNullOrBlank()) receiverAccNum = parsed.accountNumber
                         if (!parsed.receiverName.isNullOrBlank()) receiverName = parsed.receiverName
                         if (parsed.amount != null && parsed.amount > 0) {
@@ -264,6 +270,8 @@ fun QrPaymentDialog(
                                         parsePastedText(pasteInputText)
                                         if (receiverAccNum.isBlank()) {
                                             Toast.makeText(context, "Vui lòng nhập hoặc dán số tài khoản", Toast.LENGTH_SHORT).show()
+                                        } else if (!hasSelectedBank) {
+                                            Toast.makeText(context, "Vui lòng chọn hoặc nhập tên ngân hàng nhận", Toast.LENGTH_SHORT).show()
                                         } else {
                                             currentStep = QrPaymentStep.CHECK_EXPENSE
                                         }
@@ -296,6 +304,7 @@ fun QrPaymentDialog(
                                         receiverName = ""
                                         amountValue = 0L
                                         amountText = ""
+                                        hasSelectedBank = false
                                     }) {
                                         Icon(
                                             imageVector = Icons.Default.Clear,
@@ -355,14 +364,23 @@ fun QrPaymentDialog(
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    BankLogoView(bankId = receiverBank.id, size = 32.dp)
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Text(
-                                        text = "${receiverBank.shortName} ›",
-                                        fontSize = 14.5.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = if (isDark) DarkTitleBlue else SkyBluePrimary
-                                    )
+                                    if (hasSelectedBank) {
+                                        BankLogoView(bankId = receiverBank.id, size = 32.dp)
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Text(
+                                            text = "${receiverBank.shortName} ›",
+                                            fontSize = 14.5.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = if (isDark) DarkTitleBlue else SkyBluePrimary
+                                        )
+                                    } else {
+                                        Text(
+                                            text = "Chưa nhận diện ›",
+                                            fontSize = 14.5.sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = if (isDark) DarkTextSub else Color(0xFF9CA3AF)
+                                        )
+                                    }
                                 }
                             }
 
@@ -933,6 +951,7 @@ fun QrPaymentDialog(
                                     )
                                     .clickable {
                                         receiverBank = bank
+                                        hasSelectedBank = true
                                         showBankPickerModal = false
                                     }
                                     .padding(horizontal = 10.dp, vertical = 8.dp),

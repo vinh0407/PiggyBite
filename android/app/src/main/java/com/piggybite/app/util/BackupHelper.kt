@@ -177,11 +177,14 @@ object BackupHelper {
         throw IllegalArgumentException("Định dạng tệp không hợp lệ")
     }
 
-    private fun escapeCsv(text: String): String {
-        return if (text.contains(",") || text.contains("\"") || text.contains("\n")) {
-            "\"" + text.replace("\"", "\"\"") + "\""
+    internal fun escapeCsv(text: String): String {
+        val firstMeaningful = text.firstOrNull { !it.isWhitespace() && !it.isISOControl() }
+        val isFormula = firstMeaningful == '=' || firstMeaningful == '+' || firstMeaningful == '-' || firstMeaningful == '@'
+        val sanitized = if (isFormula) "'$text" else text
+        return if (sanitized.contains(",") || sanitized.contains("\"") || sanitized.contains("\n") || sanitized.contains("\r")) {
+            "\"" + sanitized.replace("\"", "\"\"") + "\""
         } else {
-            text
+            sanitized
         }
     }
 

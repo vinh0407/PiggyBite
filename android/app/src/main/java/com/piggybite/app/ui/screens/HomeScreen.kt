@@ -82,10 +82,10 @@ fun HomeScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(scrollState)
-                .padding(horizontal = 20.dp, vertical = 6.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp)
+                .padding(horizontal = 20.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(22.dp)
         ) {
-            // 1. Thẻ Hero Tổng số dư & Dải thẻ Ví của tôi (Figma: balance-card + wallet-grid)
+            // 1. Thẻ Hero Tổng số dư + Thao tác nhanh (vùng ngón cái) + Dải thẻ Ví của tôi
             WalletSummaryCard(
                 accounts = accounts,
                 totalBalance = totalBalance,
@@ -96,26 +96,26 @@ fun HomeScreen(
                 onAddBank = onAddBank,
                 onEditAccount = onEditAccount,
                 onManageAll = onManageAllWallets,
-                onScanQr = onScanQr
-            )
-
-            // 2. Tiện ích Thao tác nhanh (Figma: quick-grid 4 phím: Quét QR, Dán STK, Ghi thu chi, QR tôi)
-            ActionButtonsRow(
                 onScanQr = onScanQr,
-                onPasteStk = onPasteStk,
-                onAddManual = onAddManual,
-                onMyQr = onMyQr,
-                onOpenNotificationSimulator = onOpenNotificationSimulator
+                quickActionsSlot = {
+                    ActionButtonsRow(
+                        onScanQr = onScanQr,
+                        onPasteStk = onPasteStk,
+                        onAddManual = onAddManual,
+                        onMyQr = onMyQr,
+                        onOpenNotificationSimulator = onOpenNotificationSimulator
+                    )
+                }
             )
 
-            // 3. Danh sách giao dịch gần đây (Figma: recent-section)
+            // 2. Danh sách giao dịch gần đây (Figma: recent-section)
             TransactionList(
                 transactions = transactions,
                 onAddClick = onAddManual,
                 onSeeAllClick = onSeeAllTransactions
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(28.dp))
         }
     }
 }

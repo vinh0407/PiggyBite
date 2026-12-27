@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -39,6 +40,7 @@ import com.piggybite.app.ui.theme.DarkTextMuted
 import com.piggybite.app.ui.theme.LocalIsDarkMode
 import com.piggybite.app.ui.theme.PiggyBorderDark
 import com.piggybite.app.ui.theme.PiggyBorderLight
+import com.piggybite.app.ui.theme.PiggyObsidian
 import com.piggybite.app.ui.theme.PiggyPrimary
 import com.piggybite.app.ui.theme.PiggyPrimarySoftDark
 import com.piggybite.app.ui.theme.PiggyPrimarySoftLight
@@ -54,7 +56,7 @@ fun BiometricLockScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(24.dp),
+            .padding(28.dp),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -62,21 +64,21 @@ fun BiometricLockScreen(
             verticalArrangement = Arrangement.Center,
             modifier = Modifier.fillMaxWidth()
         ) {
-            // App Brand Mark with custom Logo on white background
+            // App Brand Mark
             Box(
                 modifier = Modifier
-                    .size(68.dp)
+                    .size(72.dp)
                     .shadow(
-                        elevation = 8.dp,
-                        shape = RoundedCornerShape(20.dp),
+                        elevation = 6.dp,
+                        shape = RoundedCornerShape(22.dp),
                         spotColor = Color.Black.copy(alpha = 0.08f)
                     )
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(22.dp))
                     .background(Color.White)
                     .border(
-                        width = 1.dp,
+                        width = 0.8.dp,
                         color = if (isDark) PiggyBorderDark else PiggyBorderLight,
-                        shape = RoundedCornerShape(20.dp)
+                        shape = RoundedCornerShape(22.dp)
                     )
                     .padding(6.dp),
                 contentAlignment = Alignment.Center
@@ -84,40 +86,40 @@ fun BiometricLockScreen(
                 Image(
                     painter = painterResource(id = R.drawable.app_logo),
                     contentDescription = "PiggyBite",
-                    modifier = Modifier.size(52.dp),
+                    modifier = Modifier.size(56.dp),
                     contentScale = ContentScale.Fit
                 )
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(22.dp))
 
             Text(
-                text = "PiggyBite được bảo vệ",
-                fontSize = 20.sp,
-                fontWeight = FontWeight.ExtraBold,
+                text = "PiggyBite đang khóa",
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (-0.5).sp,
                 color = MaterialTheme.colorScheme.onBackground
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Xác thực sinh trắc học để bảo vệ số dư và lịch sử tài chính của bạn",
-                fontSize = 13.sp,
+                text = "Xác thực sinh trắc học để mở sổ tài chính riêng tư của bạn",
+                fontSize = 13.5.sp,
                 color = if (isDark) DarkTextMuted else TextMuted,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(horizontal = 24.dp)
             )
 
-            Spacer(modifier = Modifier.height(36.dp))
+            Spacer(modifier = Modifier.height(38.dp))
 
-            // Large Fingerprint Action Button
             Box(
                 modifier = Modifier
-                    .size(88.dp)
+                    .size(86.dp)
                     .clip(CircleShape)
                     .background(if (isDark) PiggyPrimarySoftDark else PiggyPrimarySoftLight)
                     .border(
-                        1.5.dp,
+                        1.dp,
                         if (isDark) PiggyBorderDark else PiggyBorderLight,
                         CircleShape
                     ),
@@ -126,23 +128,23 @@ fun BiometricLockScreen(
                 Icon(
                     imageVector = Icons.Default.Fingerprint,
                     contentDescription = "Vân tay",
-                    tint = PiggyPrimary,
-                    modifier = Modifier.size(48.dp)
+                    tint = if (isDark) Color(0xFF34D399) else PiggyPrimary,
+                    modifier = Modifier.size(44.dp)
                 )
             }
 
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(modifier = Modifier.height(32.dp))
 
             Button(
                 onClick = onUnlockClick,
-                shape = RoundedCornerShape(16.dp),
+                shape = CircleShape,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = PiggyPrimary,
+                    containerColor = if (isDark) PiggyPrimary else PiggyObsidian,
                     contentColor = Color.White
                 ),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                contentPadding = PaddingValues(
                     horizontal = 28.dp,
-                    vertical = 13.dp
+                    vertical = 15.dp
                 )
             ) {
                 Icon(
@@ -154,7 +156,7 @@ fun BiometricLockScreen(
                 Text(
                     text = "Mở khóa bằng vân tay / PIN",
                     fontSize = 14.5.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.SemiBold
                 )
             }
         }

@@ -39,7 +39,7 @@ class BankNotificationListenerService : NotificationListenerService() {
                 if (title.isBlank() && content.isBlank()) return@launch
 
                 val fullMessage = "$title $content".trim()
-                Log.d("PiggyBite", "Received notification: $fullMessage")
+                Log.d("PiggyBite", "Notification received for processing")
 
                 val repo = DataRepository.getInstance(applicationContext)
                 repo.processBankNotification(fullMessage)

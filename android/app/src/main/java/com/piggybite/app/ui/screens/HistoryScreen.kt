@@ -1,11 +1,13 @@
 package com.piggybite.app.ui.screens
 
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +16,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -57,6 +60,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.piggybite.app.model.Transaction
 import com.piggybite.app.ui.theme.DarkTextMain
 import com.piggybite.app.ui.theme.DarkTextMuted
@@ -228,13 +232,13 @@ fun HistoryScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // Segmented Filter Tabs (Figma: filter-tabs)
+        // Segmented Filter Tabs (44dp+ thumb-friendly height)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(16.dp))
                 .background(if (isDark) PiggySurfaceSoftDark else PiggySurfaceSoftLight)
-                .border(1.dp, if (isDark) PiggyBorderDark else PiggyBorderLight, RoundedCornerShape(14.dp))
+                .border(0.8.dp, if (isDark) PiggyBorderDark else PiggyBorderLight, RoundedCornerShape(16.dp))
                 .padding(4.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
@@ -243,22 +247,22 @@ fun HistoryScreen(
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .background(
                             if (isSelected) {
                                 if (isDark) PiggySurfaceDark else PiggySurfaceLight
                             } else Color.Transparent
                         )
                         .clickable { selectedFilter = filter }
-                        .padding(vertical = 7.dp),
+                        .padding(vertical = 11.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = filter.label,
-                        fontSize = 12.5.sp,
+                        fontSize = 13.sp,
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                         color = if (isSelected) {
-                            PiggyPrimary
+                            MaterialTheme.colorScheme.onSurface
                         } else {
                             if (isDark) DarkTextMuted else TextMuted
                         }
@@ -493,126 +497,162 @@ fun HistoryScreen(
         }
     }
 
-    // Dialog khi nhấn giữ lâu giao dịch (Xóa hoặc Báo lỗi hoàn tiền)
+    // Bottom-anchored Action Sheet khi nhấn giữ lâu giao dịch (Xóa hoặc Báo lỗi hoàn tiền)
     if (selectedTxForAction != null) {
         val tx = selectedTxForAction!!
-        Dialog(onDismissRequest = { selectedTxForAction = null }) {
-            Surface(
-                shape = RoundedCornerShape(24.dp),
-                color = MaterialTheme.colorScheme.surface,
+        Dialog(
+            onDismissRequest = { selectedTxForAction = null },
+            properties = DialogProperties(
+                usePlatformDefaultWidth = false,
+                decorFitsSystemWindows = false
+            )
+        ) {
+            Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp)
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.45f))
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null
+                    ) { selectedTxForAction = null },
+                contentAlignment = Alignment.BottomCenter
             ) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                Surface(
+                    shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null
+                        ) {}
                 ) {
-                    Text(
-                        text = "Tùy chọn giao dịch",
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    // Card tóm tắt giao dịch
                     Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(if (isDark) Color(0xFF1E293B) else Color(0xFFF1F5F9))
-                            .padding(14.dp)
+                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
+                        Box(
+                            modifier = Modifier
+                                .width(36.dp)
+                                .height(4.dp)
+                                .clip(CircleShape)
+                                .background(if (isDark) PiggyBorderDark else PiggyBorderLight)
+                        )
+                        Spacer(modifier = Modifier.height(14.dp))
                         Text(
-                            text = if (tx.note.isNotBlank()) tx.note else tx.category,
-                            fontSize = 14.sp,
+                            text = "Tùy chọn giao dịch",
+                            fontSize = 17.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
+                        Spacer(modifier = Modifier.height(14.dp))
+
+                        // Card tóm tắt giao dịch
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(if (isDark) PiggySurfaceSoftDark else PiggySurfaceSoftLight)
+                                .padding(14.dp)
                         ) {
                             Text(
-                                text = "${tx.category} • ${tx.bankName}",
-                                fontSize = 12.sp,
-                                color = if (isDark) DarkTextMuted else TextMuted
-                            )
-                            Text(
-                                text = (if (tx.isIncome) "+" else "−") + Formatters.formatMoney(tx.amount),
-                                fontSize = 13.sp,
+                                text = if (tx.note.isNotBlank()) tx.note else tx.category,
+                                fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = if (tx.isIncome) PiggyGreen else PiggyRed
+                                color = MaterialTheme.colorScheme.onSurface
                             )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(
+                                    text = "${tx.category} • ${tx.bankName}",
+                                    fontSize = 12.sp,
+                                    color = if (isDark) DarkTextMuted else TextMuted
+                                )
+                                Text(
+                                    text = (if (tx.isIncome) "+" else "−") + Formatters.formatMoney(tx.amount),
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (tx.isIncome) PiggyGreen else PiggyRed
+                                )
+                            }
                         }
-                    }
 
-                    Spacer(modifier = Modifier.height(18.dp))
+                        Spacer(modifier = Modifier.height(18.dp))
 
-                    // Nút 1: Báo giao dịch thất bại để hoàn lại tiền vào ví
-                    if (!tx.isIncome) {
+                        // Nút 1: Báo giao dịch thất bại để hoàn lại tiền vào ví
+                        if (!tx.isIncome) {
+                            Button(
+                                onClick = {
+                                    onRefundTransaction(tx)
+                                    selectedTxForAction = null
+                                    Toast.makeText(context, "Đã hoàn trả ${Formatters.formatMoney(tx.amount)} vào ${tx.bankName}!", Toast.LENGTH_SHORT).show()
+                                },
+                                shape = CircleShape,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (isDark) PiggyPrimarySoftDark else PiggyPrimarySoftLight,
+                                    contentColor = if (isDark) Color(0xFF34D399) else PiggyPrimary
+                                ),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(50.dp)
+                            ) {
+                                Icon(Icons.Default.Replay, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    "Giao dịch thất bại (Hoàn lại tiền)",
+                                    fontSize = 13.5.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
+                            Spacer(modifier = Modifier.height(10.dp))
+                        }
+
+                        // Nút 2: Xóa lịch sử giao dịch này
                         Button(
                             onClick = {
-                                onRefundTransaction(tx)
+                                onDeleteTransaction(tx.id)
                                 selectedTxForAction = null
-                                Toast.makeText(context, "Đã hoàn trả ${Formatters.formatMoney(tx.amount)} vào ${tx.bankName}!", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "Đã xóa bản ghi giao dịch!", Toast.LENGTH_SHORT).show()
                             },
-                            shape = RoundedCornerShape(12.dp),
+                            shape = CircleShape,
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = if (isDark) Color(0xFF1E3A5F) else Color(0xFFE0F2FE),
-                                contentColor = if (isDark) Color(0xFF38BDF8) else PiggyPrimary
+                                containerColor = if (isDark) Color(0xFF351B1D) else Color(0xFFFCECEC),
+                                contentColor = PiggyRed
                             ),
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(50.dp)
                         ) {
-                            Icon(Icons.Default.Replay, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                "Giao dịch thất bại (Hoàn lại tiền)",
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.Bold
+                                "Xóa lịch sử giao dịch này",
+                                fontSize = 13.5.sp,
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
-                        Spacer(modifier = Modifier.height(10.dp))
-                    }
 
-                    // Nút 2: Xóa lịch sử giao dịch này
-                    Button(
-                        onClick = {
-                            onDeleteTransaction(tx.id)
-                            selectedTxForAction = null
-                            Toast.makeText(context, "Đã xóa bản ghi giao dịch!", Toast.LENGTH_SHORT).show()
-                        },
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = if (isDark) Color(0xFF3F1D24) else Color(0xFFFEE2E2),
-                            contentColor = PiggyRed
-                        ),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            "Xóa lịch sử giao dịch này",
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
+                        Spacer(modifier = Modifier.height(8.dp))
 
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    // Nút Đóng
-                    Button(
-                        onClick = { selectedTxForAction = null },
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.Transparent,
-                            contentColor = if (isDark) DarkTextMuted else TextMuted
-                        ),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text("Hủy", fontSize = 13.sp)
+                        // Nút Đóng
+                        Button(
+                            onClick = { selectedTxForAction = null },
+                            shape = CircleShape,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Color.Transparent,
+                                contentColor = if (isDark) DarkTextMuted else TextMuted
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(46.dp)
+                        ) {
+                            Text("Hủy", fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                        }
                     }
                 }
             }
@@ -637,7 +677,7 @@ fun HistoryTransactionRow(
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .combinedClickable(
-                onClick = {},
+                onClick = onLongClick,
                 onLongClick = onLongClick
             )
             .padding(vertical = 10.dp),

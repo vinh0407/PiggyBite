@@ -6,24 +6,23 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * PiggyBite Premium Modern Minimalist Shapes & Dimensions
- * Material 3 standard hierarchy with rounded organic squircle radii
+ * PiggyBite Quiet Luxury Shapes & Dimensions (iOS Squircle Hierarchy)
  */
 val PiggyShapes = Shapes(
-    extraSmall = RoundedCornerShape(6.dp),
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(14.dp),
-    large = RoundedCornerShape(22.dp),
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(24.dp),
     extraLarge = RoundedCornerShape(28.dp)
 )
 
 object PiggyRadius {
-    val Chip = 10.dp
-    val Button = 14.dp
-    val TextField = 14.dp
-    val Card = 22.dp
-    val HeroCard = 26.dp
-    val FloatingBar = 36.dp
+    val Chip = 12.dp
+    val Button = 16.dp
+    val TextField = 16.dp
+    val Card = 24.dp
+    val HeroCard = 28.dp
+    val FloatingBar = 32.dp
     val Modal = 28.dp
     val Pill = 999.dp
 }

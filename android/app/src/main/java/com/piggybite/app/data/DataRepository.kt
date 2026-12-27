@@ -34,6 +34,41 @@ data class NotificationEvent(
     val aiCategory: String = if (isIncome) "Thu nhập" else "Chi tiêu"
 )
 
+internal object BalanceLedger {
+    const val CASH_ACCOUNT_ID = "cash"
+    const val CASH_ACCOUNT_NAME = "Tiền mặt"
+
+    fun applyTransaction(
+        accounts: List<BankAccount>,
+        tx: Transaction,
+        now: Long = System.currentTimeMillis()
+    ): List<BankAccount> {
+        val currentAccs = accounts.toMutableList()
+        val isCashTx = tx.bankAccountId == CASH_ACCOUNT_ID
+        val accIdx = currentAccs.indexOfFirst {
+            it.id == tx.bankAccountId || (isCashTx && it.bankId == CASH_ACCOUNT_ID)
+        }
+        if (accIdx >= 0) {
+            val acc = currentAccs[accIdx]
+            val newBal = if (tx.isIncome) acc.balance + tx.amount else maxOf(0L, acc.balance - tx.amount)
+            currentAccs[accIdx] = acc.copy(balance = newBal, lastUpdated = now)
+        } else if (isCashTx) {
+            val initialBalance = if (tx.isIncome) tx.amount else 0L
+            currentAccs.add(
+                BankAccount(
+                    id = CASH_ACCOUNT_ID,
+                    bankId = CASH_ACCOUNT_ID,
+                    bankName = CASH_ACCOUNT_NAME,
+                    accountNumber = CASH_ACCOUNT_NAME,
+                    balance = initialBalance,
+                    lastUpdated = now
+                )
+            )
+        }
+        return currentAccs
+    }
+}
+
 class DataRepository private constructor(private val appContext: Context) {
 
     private val prefs: SharedPreferences = appContext.getSharedPreferences("piggybite_native_prefs", Context.MODE_PRIVATE)
@@ -220,15 +255,11 @@ class DataRepository private constructor(private val appContext: Context) {
             expenseClassifier.train(tx.note, tx.category)
         }
 
-        // Adjust corresponding bank account balance
-        val currentAccs = _accounts.value.toMutableList()
-        val accIdx = currentAccs.indexOfFirst { it.id == tx.bankAccountId }
-        if (accIdx >= 0) {
-            val acc = currentAccs[accIdx]
-            val newBal = if (tx.isIncome) acc.balance + tx.amount else maxOf(0L, acc.balance - tx.amount)
-            currentAccs[accIdx] = acc.copy(balance = newBal, lastUpdated = System.currentTimeMillis())
-            _accounts.value = currentAccs
-            saveAccounts(currentAccs)
+        // Adjust corresponding bank account balance (auto-creates cash wallet when missing)
+        val updatedAccs = BalanceLedger.applyTransaction(_accounts.value, tx)
+        if (updatedAccs != _accounts.value) {
+            _accounts.value = updatedAccs
+            saveAccounts(updatedAccs)
         }
     }
 
@@ -385,6 +416,12 @@ class DataRepository private constructor(private val appContext: Context) {
     fun setBiometricEnabled(enabled: Boolean) {
         prefs.edit().putBoolean("biometric_enabled", enabled).apply()
         _isBiometricEnabled.value = enabled
+    }
+
+    fun isNotificationPromptDismissed(): Boolean = prefs.getBoolean("notification_prompt_dismissed", false)
+
+    fun setNotificationPromptDismissed(dismissed: Boolean) {
+        prefs.edit().putBoolean("notification_prompt_dismissed", dismissed).apply()
     }
 
     fun restoreBackup(newAccounts: List<BankAccount>?, newTransactions: List<Transaction>?) {

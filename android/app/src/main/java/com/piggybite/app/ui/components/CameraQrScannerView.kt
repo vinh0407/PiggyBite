@@ -11,6 +11,7 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
@@ -44,6 +45,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.Image
@@ -108,9 +110,9 @@ fun CameraQrScannerView(
         }
     }
 
-    // Gallery picker launcher
+    // System Photo Picker launcher
     val galleryLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.GetContent()
+        contract = ActivityResultContracts.PickVisualMedia()
     ) { uri: Uri? ->
         if (uri != null) {
             val qrText = decodeQrFromUri(context, uri)
@@ -223,7 +225,7 @@ fun CameraQrScannerView(
                             .fillMaxWidth()
                             .height(2.5.dp)
                             .offset(y = laserOffset.dp)
-                            .background(Color(0xFF38BDF8))
+                            .background(Color(0xFF34D399))
                     )
                 }
 
@@ -245,9 +247,11 @@ fun CameraQrScannerView(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
-                Text(
-                    text = "📷",
-                    fontSize = 48.sp
+                Icon(
+                    imageVector = Icons.Default.CameraAlt,
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(48.dp)
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
@@ -336,7 +340,7 @@ fun CameraQrScannerView(
                 modifier = Modifier
                     .clip(RoundedCornerShape(16.dp))
                     .background(Color(0x881E293B))
-                    .clickable { galleryLauncher.launch("image/*") }
+                    .clickable { galleryLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                     .padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {

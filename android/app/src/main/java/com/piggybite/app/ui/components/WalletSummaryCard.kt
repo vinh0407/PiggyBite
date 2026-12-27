@@ -21,7 +21,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.outlined.ArrowDownward
@@ -37,23 +36,24 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.piggybite.app.model.BankAccount
-import com.piggybite.app.ui.theme.DarkCardBackground
-import com.piggybite.app.ui.theme.DarkCardBorder
 import com.piggybite.app.ui.theme.HeroGradientEnd
 import com.piggybite.app.ui.theme.HeroGradientMid
 import com.piggybite.app.ui.theme.HeroGradientStart
 import com.piggybite.app.ui.theme.LocalIsDarkMode
 import com.piggybite.app.ui.theme.PiggyBorderDark
 import com.piggybite.app.ui.theme.PiggyBorderLight
-import com.piggybite.app.ui.theme.PiggyGreen
+import com.piggybite.app.ui.theme.PiggyChampagne
+import com.piggybite.app.ui.theme.PiggyMutedDark
+import com.piggybite.app.ui.theme.PiggyObsidian
 import com.piggybite.app.ui.theme.PiggyPrimary
-import com.piggybite.app.ui.theme.PiggyRed
+import com.piggybite.app.ui.theme.PiggyPrimarySoftDark
+import com.piggybite.app.ui.theme.PiggyPrimarySoftLight
 import com.piggybite.app.ui.theme.PiggySurfaceDark
 import com.piggybite.app.ui.theme.PiggySurfaceLight
 import com.piggybite.app.ui.theme.TextMuted
@@ -70,7 +70,8 @@ fun WalletSummaryCard(
     onAddBank: () -> Unit,
     onEditAccount: (BankAccount) -> Unit,
     onManageAll: () -> Unit,
-    onScanQr: () -> Unit = {}
+    onScanQr: () -> Unit = {},
+    quickActionsSlot: (@Composable () -> Unit)? = null
 ) {
     val isDark = LocalIsDarkMode.current
 
@@ -78,63 +79,58 @@ fun WalletSummaryCard(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(22.dp)
     ) {
-        // 1. HERO BALANCE CARD (Figma: balance-card kính mờ trong suốt - Glassmorphic)
+        // 1. QUIET LUXURY OBSIDIAN HERO CARD (Apple Card / Nếp iOS aesthetic)
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .shadow(
-                    elevation = 20.dp,
-                    shape = RoundedCornerShape(26.dp),
-                    spotColor = Color(0xFF071C3D).copy(alpha = 0.45f)
+                    elevation = 18.dp,
+                    shape = RoundedCornerShape(28.dp),
+                    spotColor = Color.Black.copy(alpha = if (isDark) 0.55f else 0.22f)
                 )
-                .clip(RoundedCornerShape(26.dp))
+                .clip(RoundedCornerShape(28.dp))
                 .background(
                     Brush.linearGradient(
                         colors = listOf(
-                            Color(0xFF071C3D).copy(alpha = 0.90f),
-                            Color(0xFF0B3E70).copy(alpha = 0.86f),
-                            Color(0xFF087CBD).copy(alpha = 0.90f)
+                            HeroGradientStart,
+                            HeroGradientMid,
+                            HeroGradientEnd
                         )
                     )
                 )
                 .border(
-                    width = 1.2.dp,
-                    color = Color.White.copy(alpha = 0.22f),
-                    shape = RoundedCornerShape(26.dp)
+                    width = 1.dp,
+                    color = Color.White.copy(alpha = 0.11f),
+                    shape = RoundedCornerShape(28.dp)
                 )
                 .padding(24.dp)
         ) {
-            // Decorative Glowing Orbs in background (Hiệu ứng ánh sáng kính mờ)
+            // Subtle architectural light veil (No cheap loud orbs)
             Canvas(
                 modifier = Modifier.matchParentSize()
             ) {
-                // Orb 1 top-right
-                drawCircle(
-                    color = Color.White.copy(alpha = 0.08f),
-                    radius = size.width * 0.45f,
-                    center = Offset(size.width * 1.05f, -size.height * 0.2f),
-                    style = Stroke(width = 1.2.dp.toPx())
-                )
-                // Radial soft glow top-right
                 drawCircle(
                     brush = Brush.radialGradient(
-                        colors = listOf(Color.White.copy(alpha = 0.12f), Color.Transparent),
-                        center = Offset(size.width * 0.95f, -size.height * 0.1f),
-                        radius = size.width * 0.4f
+                        colors = listOf(
+                            PiggyChampagne.copy(alpha = 0.09f),
+                            Color.Transparent
+                        ),
+                        center = Offset(size.width * 0.92f, size.height * 0.05f),
+                        radius = size.width * 0.55f
                     )
                 )
-                // Orb 2 bottom-right
                 drawCircle(
-                    color = Color(0xFF15A7EA).copy(alpha = 0.12f),
-                    radius = size.width * 0.32f,
-                    center = Offset(size.width * 0.85f, size.height * 1.1f)
+                    color = Color.White.copy(alpha = 0.04f),
+                    radius = size.width * 0.42f,
+                    center = Offset(size.width * 1.02f, -size.height * 0.15f),
+                    style = Stroke(width = 1.dp.toPx())
                 )
             }
 
             Column(
                 modifier = Modifier.fillMaxWidth()
             ) {
-                // Top row: Kicker + Balance + Eye Toggle
+                // Top Row: Kicker + Tabular Hero Balance + Minimal Eye Toggle
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -144,185 +140,167 @@ fun WalletSummaryCard(
                         Text(
                             text = "TỔNG SỐ DƯ KHẢ DỤNG",
                             fontSize = 10.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFFA8C2DC),
-                            letterSpacing = 1.15.sp
+                            fontWeight = FontWeight.SemiBold,
+                            color = Color.White.copy(alpha = 0.62f),
+                            letterSpacing = 1.3.sp
                         )
 
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(10.dp))
 
                         Text(
-                            text = if (isBalanceHidden) "•••••••• ₫" else Formatters.formatMoney(totalBalance),
-                            fontSize = 30.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = Color.White,
-                            letterSpacing = (-1.2).sp
+                            text = if (isBalanceHidden) "•••••••• đ" else Formatters.formatMoney(totalBalance),
+                            style = TextStyle(
+                                fontSize = 33.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White,
+                                letterSpacing = (-1.2).sp,
+                                fontFeatureSettings = "tnum"
+                            )
                         )
                     }
 
-                    // Eye Toggle Button (Kính mờ trong suốt)
+                    // Minimal Frosted Circular Eye Toggle (44dp+ touch target)
                     Box(
                         modifier = Modifier
-                            .size(42.dp)
-                            .clip(RoundedCornerShape(13.dp))
-                            .background(Color.White.copy(alpha = 0.16f))
-                            .border(1.dp, Color.White.copy(alpha = 0.28f), RoundedCornerShape(13.dp))
+                            .size(44.dp)
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.10f))
+                            .border(0.8.dp, Color.White.copy(alpha = 0.16f), CircleShape)
                             .clickable { onToggleHideBalance() },
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = if (isBalanceHidden) Icons.Default.VisibilityOff else Icons.Default.Visibility,
                             contentDescription = if (isBalanceHidden) "Hiện số dư" else "Ẩn số dư",
-                            tint = Color.White,
-                            modifier = Modifier.size(22.dp)
+                            tint = Color.White.copy(alpha = 0.90f),
+                            modifier = Modifier.size(20.dp)
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(22.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
-                // Bottom row: Thu nhập tháng vs Chi tiêu tháng + Nút Quét để thanh toán
+                // Razor-thin hairline divider
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(0.6.dp)
+                        .background(Color.White.copy(alpha = 0.10f))
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Bottom Row: Monthly Income & Expense (evenly balanced)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // Thu nhập tháng
-                    Column {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Thu nhập tháng",
+                            text = "Thu tháng này",
                             fontSize = 10.5.sp,
-                            color = Color(0xFF9FB8D1)
+                            color = Color.White.copy(alpha = 0.56f)
                         )
-                        Spacer(modifier = Modifier.height(3.dp))
+                        Spacer(modifier = Modifier.height(4.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Outlined.ArrowUpward,
                                 contentDescription = null,
-                                tint = Color(0xFF34D399),
+                                tint = Color(0xFF5CE1B8),
                                 modifier = Modifier.size(13.dp)
                             )
                             Spacer(modifier = Modifier.width(3.dp))
                             Text(
-                                text = if (isBalanceHidden) "•••••• ₫" else Formatters.formatMoney(monthIncome),
-                                fontSize = 12.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color.White
+                                text = if (isBalanceHidden) "•••••• đ" else Formatters.formatMoney(monthIncome),
+                                style = TextStyle(
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = Color.White,
+                                    fontFeatureSettings = "tnum"
+                                )
                             )
                         }
                     }
 
-                    Spacer(modifier = Modifier.width(14.dp))
+                    Spacer(modifier = Modifier.width(16.dp))
 
-                    // Vertical divider
                     Box(
                         modifier = Modifier
-                            .width(1.dp)
-                            .height(28.dp)
-                            .background(Color.White.copy(alpha = 0.16f))
+                            .width(0.8.dp)
+                            .height(26.dp)
+                            .background(Color.White.copy(alpha = 0.12f))
                     )
 
-                    Spacer(modifier = Modifier.width(14.dp))
+                    Spacer(modifier = Modifier.width(16.dp))
 
-                    // Chi tiêu tháng
-                    Column {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Chi tiêu tháng",
+                            text = "Chi tháng này",
                             fontSize = 10.5.sp,
-                            color = Color(0xFF9FB8D1)
+                            color = Color.White.copy(alpha = 0.56f)
                         )
-                        Spacer(modifier = Modifier.height(3.dp))
+                        Spacer(modifier = Modifier.height(4.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Outlined.ArrowDownward,
                                 contentDescription = null,
-                                tint = Color(0xFFFFBBC2),
+                                tint = Color(0xFFF5A3A3),
                                 modifier = Modifier.size(13.dp)
                             )
                             Spacer(modifier = Modifier.width(3.dp))
                             Text(
-                                text = if (isBalanceHidden) "•••••• ₫" else Formatters.formatMoney(monthExpense),
-                                fontSize = 12.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color(0xFFFFBBC2)
+                                text = if (isBalanceHidden) "•••••• đ" else Formatters.formatMoney(monthExpense),
+                                style = TextStyle(
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = Color(0xFFF5A3A3),
+                                    fontFeatureSettings = "tnum"
+                                )
                             )
                         }
-                    }
-
-                    Spacer(modifier = Modifier.weight(1f))
-
-                    // Nút "Quét để thanh toán" (Kính mờ trong suốt / Frosted Glass Button)
-                    Row(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(Color.White.copy(alpha = 0.22f))
-                            .border(1.dp, Color.White.copy(alpha = 0.38f), RoundedCornerShape(14.dp))
-                            .clickable { onScanQr() }
-                            .padding(horizontal = 14.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.QrCodeScanner,
-                            contentDescription = "Quét QR",
-                            tint = Color.White,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = "Quét QR",
-                            fontSize = 12.5.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White
-                        )
                     }
                 }
             }
         }
 
-        // 2. VÍ CỦA TÔI (Figma: section-heading + wallet-grid / horizontal scroll)
+        // Quick Actions placed right below Hero Card in natural thumb zone
+        quickActionsSlot?.invoke()
+
+        // 2. VÍ CỦA TÔI (Refined iOS Horizontal Wallet Strip)
         Column(
             modifier = Modifier.fillMaxWidth()
         ) {
-            // Heading
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column {
-                    Text(
-                        text = "TÀI KHOẢN",
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (isDark) Color(0xFF8997AA) else TextMuted,
-                        letterSpacing = 1.sp
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = "Ví của tôi",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                }
+                Text(
+                    text = "Ví của tôi",
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = (-0.3).sp,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
 
                 Row(
                     modifier = Modifier
+                        .clip(CircleShape)
                         .clickable { onManageAll() }
-                        .padding(4.dp),
+                        .padding(horizontal = 6.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
                         text = "Quản lý",
-                        fontSize = 12.5.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = PiggyPrimary
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary
                     )
                     Spacer(modifier = Modifier.width(3.dp))
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                         contentDescription = "Quản lý ví",
-                        tint = PiggyPrimary,
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(13.dp)
                     )
                 }
@@ -330,7 +308,6 @@ fun WalletSummaryCard(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Horizontal Scroll of Wallet Cards
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -338,16 +315,15 @@ fun WalletSummaryCard(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Configured Wallets
                 accounts.forEach { acc ->
                     Row(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(16.dp))
+                            .clip(RoundedCornerShape(18.dp))
                             .background(if (isDark) PiggySurfaceDark else PiggySurfaceLight)
                             .border(
-                                1.dp,
+                                0.8.dp,
                                 if (isDark) PiggyBorderDark else PiggyBorderLight,
-                                RoundedCornerShape(16.dp)
+                                RoundedCornerShape(18.dp)
                             )
                             .clickable { onEditAccount(acc) }
                             .padding(horizontal = 14.dp, vertical = 12.dp),
@@ -355,7 +331,7 @@ fun WalletSummaryCard(
                     ) {
                         BankLogoView(
                             bankId = acc.bankId,
-                            size = 36.dp
+                            size = 34.dp
                         )
 
                         Spacer(modifier = Modifier.width(10.dp))
@@ -363,57 +339,60 @@ fun WalletSummaryCard(
                         Column {
                             Text(
                                 text = acc.bankName,
-                                fontSize = 12.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = if (isDark) PiggyMutedDark else TextMuted
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = if (isBalanceHidden) "•••••• ₫" else Formatters.formatMoney(acc.balance),
-                                fontSize = 13.5.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = MaterialTheme.colorScheme.onSurface
+                                text = if (isBalanceHidden) "•••••• đ" else Formatters.formatMoney(acc.balance),
+                                style = TextStyle(
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    fontFeatureSettings = "tnum"
+                                )
                             )
                         }
                     }
                 }
 
-                // Add Wallet Dashed Button (Figma: wallet-add)
+                // Minimal Add Wallet Pill
                 Row(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(if (isDark) PiggySurfaceDark.copy(alpha = 0.5f) else Color.White.copy(alpha = 0.7f))
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(if (isDark) PiggySurfaceDark.copy(alpha = 0.6f) else PiggySurfaceLight)
                         .border(
-                            1.dp,
+                            0.8.dp,
                             if (isDark) PiggyBorderDark else PiggyBorderLight,
-                            RoundedCornerShape(16.dp)
+                            RoundedCornerShape(18.dp)
                         )
                         .clickable { onAddBank() }
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                        .padding(horizontal = 14.dp, vertical = 13.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(32.dp)
+                            .size(30.dp)
                             .clip(CircleShape)
-                            .background(if (isDark) Color(0xFF142E50) else Color(0xFFEAF6FF)),
+                            .background(if (isDark) PiggyPrimarySoftDark else PiggyPrimarySoftLight),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Default.Add,
                             contentDescription = "Thêm ví",
-                            tint = PiggyPrimary,
-                            modifier = Modifier.size(18.dp)
+                            tint = if (isDark) Color(0xFF34D399) else PiggyPrimary,
+                            modifier = Modifier.size(17.dp)
                         )
                     }
 
-                    Spacer(modifier = Modifier.width(9.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
 
                     Text(
                         text = "Thêm ví",
                         fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = PiggyPrimary
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
             }

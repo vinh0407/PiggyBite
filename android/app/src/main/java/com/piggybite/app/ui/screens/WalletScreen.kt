@@ -19,12 +19,15 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -55,7 +58,8 @@ fun WalletScreen(
     isBalanceHidden: Boolean,
     onToggleHideBalance: () -> Unit,
     onAddBank: () -> Unit,
-    onEditAccount: (BankAccount) -> Unit
+    onEditAccount: (BankAccount) -> Unit,
+    onBack: (() -> Unit)? = null
 ) {
     val isDark = LocalIsDarkMode.current
 
@@ -67,32 +71,53 @@ fun WalletScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
-            Text(
-                text = "Tài sản & Ví ngân hàng",
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            Text(
-                text = "Quản lý số dư các ngân hàng & ví điện tử (Việt Nam)",
-                fontSize = 13.sp,
-                color = TextMuted
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (onBack != null) {
+                    IconButton(
+                        onClick = onBack,
+                        modifier = Modifier.size(44.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Quay lại",
+                            tint = MaterialTheme.colorScheme.onBackground
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(4.dp))
+                }
+                Column {
+                    Text(
+                        text = "Tài sản & Ví ngân hàng",
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                    Text(
+                        text = "Quản lý số dư các ngân hàng & ví điện tử (Việt Nam)",
+                        fontSize = 13.sp,
+                        color = TextMuted
+                    )
+                }
+            }
         }
 
-        // Modern Sky Blue Hero Gradient Card
+        // Quiet Luxury Matte Obsidian Hero Card
         item {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .shadow(8.dp, RoundedCornerShape(26.dp), spotColor = SkyBluePrimary.copy(alpha = 0.3f))
-                    .clip(RoundedCornerShape(26.dp))
+                    .shadow(16.dp, RoundedCornerShape(28.dp), spotColor = Color.Black.copy(alpha = 0.25f))
+                    .clip(RoundedCornerShape(28.dp))
                     .background(
                         Brush.linearGradient(
-                            colors = listOf(SkyBluePrimary, SkyBlueVibrant)
+                            colors = listOf(Color(0xFF131615), Color(0xFF1A2320), Color(0xFF14342A))
                         )
                     )
-                    .padding(22.dp)
+                    .border(1.dp, Color.White.copy(alpha = 0.11f), RoundedCornerShape(28.dp))
+                    .padding(24.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -101,17 +126,18 @@ fun WalletScreen(
                 ) {
                     Text(
                         text = "TỔNG TÀI SẢN KHẢ DỤNG",
-                        color = Color.White.copy(alpha = 0.85f),
-                        fontSize = 11.5.sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = 0.5.sp
+                        color = Color.White.copy(alpha = 0.62f),
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = 1.3.sp
                     )
 
                     Box(
                         modifier = Modifier
-                            .size(26.dp)
+                            .size(34.dp)
                             .clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.2f))
+                            .background(Color.White.copy(alpha = 0.12f))
+                            .border(0.8.dp, Color.White.copy(alpha = 0.18f), CircleShape)
                             .clickable { onToggleHideBalance() },
                         contentAlignment = Alignment.Center
                     ) {
@@ -124,20 +150,21 @@ fun WalletScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 Text(
                     text = if (isBalanceHidden) "•••••••• đ" else Formatters.formatMoney(totalBalance),
                     color = Color.White,
-                    fontSize = 32.sp,
-                    fontWeight = FontWeight.ExtraBold
+                    fontSize = 33.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = (-1.2).sp
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Text(
                     text = "${accounts.size} tài khoản ngân hàng / ví điện tử đã liên kết",
-                    color = Color.White.copy(alpha = 0.9f),
+                    color = Color.White.copy(alpha = 0.72f),
                     fontSize = 12.5.sp
                 )
             }
@@ -195,9 +222,11 @@ fun WalletScreen(
                         .padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(
-                        text = "🏦",
-                        fontSize = 36.sp
+                    Icon(
+                        imageVector = Icons.Default.AccountBalance,
+                        contentDescription = null,
+                        tint = TextMuted,
+                        modifier = Modifier.size(40.dp)
                     )
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(

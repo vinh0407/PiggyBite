@@ -54,7 +54,7 @@ SHA-256: 2E:E0:21:0B:9B:D2:22:1F:92:C7:8B:A4:3C:C1:3A:47:6B:42:AE:89:8D:D1:12:5F
 If the fingerprint does not match, do not install the APK. See
 [RELEASING.md](RELEASING.md) for the signing and incident-response process.
 
-- Application Package ID: `com.piggybite.app`
+- Application Package ID: `com.piggybite.finance`
 - Privacy Policy: [PRIVACY_POLICY.md](PRIVACY_POLICY.md)
 
 ---
@@ -99,7 +99,7 @@ If the fingerprint does not match, do not install the APK. See
 - Privacy Masking Mode: A single tap on the visibility toggle conceals financial figures behind secure dot placeholders when operating in public areas.
 
 ### 2. VietQR Standard Banking Integration
-- Coverage for over 50 Vietnamese banks and digital wallets, including Vietcombank, MB Bank, Techcombank, Agribank, ACB, VPBank, TPBank, BIDV, MoMo, ZaloPay, and Viettel Money.
+- Coverage for 36+ Vietnamese banks and digital wallets, including Vietcombank, MB Bank, Techcombank, Agribank, ACB, VPBank, TPBank, BIDV, MoMo, ZaloPay, and Viettel Money.
 - High-Performance CameraX Scanner: Automatically extracts beneficiary accounts, bank codes, and transfer sums, allowing immediate handoff to corresponding installed banking applications.
 - Resilient Account Number Parsing: Automatically detects target financial institutions even when keywords are abbreviated or contain typo deviations.
 - Offline Personal QR Storage: Users can store their receiving QR codes locally for instant retrieval without internet access.

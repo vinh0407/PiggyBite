@@ -11,7 +11,7 @@ flowchart TD
         A[HomeScreen / Hero Card] -->|Quick Actions Slot| B[ActionButtonsRow: Quét QR, Chuyển tiền, Báo cáo]
         A --> C[WalletSummaryCard: Số dư, Ẩn/Hiện tiền, Thẻ ví]
         
-        D[BottomNavBar] -->|Fixed Navigation Bar| E[Trang chủ | Ví | Thống kê | Lịch sử | Cài đặt]
+        D[BottomNavBar] -->|Fixed Navigation Bar| E[Tổng quan | Lịch sử | Quét QR | Báo cáo | Cài đặt]
         
         F[Bottom Sheets / Dialogs] -->|Ergonomic Thumb Design| G[AddTransactionDialog: Mức tiền 50k/100k/500k, Bottom Sheet]
         F --> H[AddBankAccountDialog: Chọn ngân hàng, nút 52dp]
