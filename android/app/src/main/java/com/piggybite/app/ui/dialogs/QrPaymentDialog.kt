@@ -282,7 +282,7 @@ fun QrPaymentDialog(
 
                         Spacer(modifier = Modifier.height(20.dp))
 
-                        // Ô nhập văn bản rỗng (Placeholder gợi ý: ví dụ "0337244067 agribank")
+                        // Ô nhập văn bản rỗng (Placeholder gợi ý: ví dụ "0123456789 agribank")
                         OutlinedTextField(
                             value = pasteInputText,
                             onValueChange = {
@@ -291,7 +291,7 @@ fun QrPaymentDialog(
                             },
                             placeholder = {
                                 Text(
-                                    "Dán STK & tên ngân hàng (Ví dụ: 0337244067 agribank)",
+                                    "Dán STK & tên ngân hàng (Ví dụ: 0123456789 agribank)",
                                     color = if (isDark) DarkTextMuted else Color(0xFF9CA3AF),
                                     fontSize = 13.5.sp
                                 )

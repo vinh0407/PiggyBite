@@ -19,12 +19,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Balance
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.LocalAtm
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
@@ -52,9 +50,15 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.piggybite.app.model.Transaction
+import com.piggybite.app.ui.theme.LocalIsDarkMode
 import com.piggybite.app.ui.theme.PiggyGreen
+import com.piggybite.app.ui.theme.PiggyGreenSoftDark
+import com.piggybite.app.ui.theme.PiggyGreenSoftLight
 import com.piggybite.app.ui.theme.PiggyOrange
-import com.piggybite.app.ui.theme.PiggyPrimary
+import com.piggybite.app.ui.theme.PiggyOrangeSoftDark
+import com.piggybite.app.ui.theme.PiggyOrangeSoftLight
+import com.piggybite.app.ui.theme.PiggyPrimarySoftDark
+import com.piggybite.app.ui.theme.PiggyPrimarySoftLight
 import com.piggybite.app.util.Formatters
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -67,6 +71,7 @@ fun MonthlyWrappedDialog(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
+    val isDark = LocalIsDarkMode.current
     val scrollState = rememberScrollState()
 
     // Phân tích dữ liệu tháng hiện tại
@@ -153,9 +158,9 @@ fun MonthlyWrappedDialog(
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(28.dp))
-                    .border(1.dp, Color(0xFF34D399).copy(alpha = 0.35f), RoundedCornerShape(28.dp)),
-                color = Color(0xFF0A1120)
+                    .clip(RoundedCornerShape(24.dp))
+                    .border(0.8.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(24.dp)),
+                color = MaterialTheme.colorScheme.surface
             ) {
                 Column(
                     modifier = Modifier
@@ -164,60 +169,48 @@ fun MonthlyWrappedDialog(
                         .padding(22.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    // Header Bar (Close button + Title)
+                    // Header Bar (Minimal Quiet Luxury)
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                imageVector = Icons.Default.AutoAwesome,
-                                contentDescription = null,
-                                tint = Color(0xFF34D399),
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = "PIGGYBITE WRAPPED",
-                                fontSize = 11.5.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = Color(0xFF34D399),
-                                letterSpacing = 1.2.sp
-                            )
-                        }
+                        Text(
+                            text = "TỔNG KẾT THÁNG",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary,
+                            letterSpacing = 1.2.sp
+                        )
 
-                        IconButton(onClick = onDismiss, modifier = Modifier.size(32.dp)) {
+                        IconButton(onClick = onDismiss, modifier = Modifier.size(44.dp)) {
                             Icon(
                                 imageVector = Icons.Default.Close,
                                 contentDescription = "Đóng",
-                                tint = Color(0xFF94A3B8),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(14.dp))
+                    Spacer(modifier = Modifier.height(6.dp))
 
                     Text(
-                        text = "Tổng kết $monthTitle",
+                        text = "Tháng ${curMonth + 1}/${curYear}",
                         fontSize = 24.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = Color.White
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // Badge Banner (Danh hiệu)
+                    // Badge Banner (Soft, editorial tone)
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(18.dp))
-                            .background(
-                                Brush.linearGradient(
-                                    colors = listOf(Color(0xFF1E3A8A), Color(0xFF0284C7))
-                                )
-                            )
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(if (isDark) PiggyPrimarySoftDark else PiggyPrimarySoftLight)
+                            .border(0.8.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(16.dp))
                             .padding(16.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -226,29 +219,29 @@ fun MonthlyWrappedDialog(
                                 Icon(
                                     imageVector = badgeIcon,
                                     contentDescription = null,
-                                    tint = Color(0xFFFDE047),
+                                    tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
                                     text = badgeTitle,
-                                    fontSize = 15.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = Color.White,
-                                    letterSpacing = 0.5.sp
+                                    fontSize = 14.5.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    letterSpacing = 0.4.sp
                                 )
                             }
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
                                 text = badgeSubtitle,
-                                fontSize = 11.5.sp,
-                                color = Color(0xFFE0F2FE),
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = TextAlign.Center
                             )
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(18.dp))
+                    Spacer(modifier = Modifier.height(16.dp))
 
                     // Highlights Grid
                     Column(
@@ -260,22 +253,23 @@ fun MonthlyWrappedDialog(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(16.dp))
-                                .background(Color(0xFF131D2E))
+                                .background(MaterialTheme.colorScheme.surfaceVariant)
+                                .border(0.6.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(16.dp))
                                 .padding(14.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(42.dp)
+                                    .size(40.dp)
                                     .clip(CircleShape)
-                                    .background(PiggyGreen.copy(alpha = 0.2f)),
+                                    .background(if (isDark) PiggyGreenSoftDark else PiggyGreenSoftLight),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.TrendingUp,
                                     contentDescription = null,
-                                    tint = PiggyGreen,
-                                    modifier = Modifier.size(22.dp)
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(20.dp)
                                 )
                             }
                             Spacer(modifier = Modifier.width(12.dp))
@@ -283,14 +277,14 @@ fun MonthlyWrappedDialog(
                                 Text(
                                     text = "TỶ LỆ TIẾT KIỆM",
                                     fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF94A3B8)
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 Text(
                                     text = if (savingsRate >= 0) "+$savingsRate%" else "$savingsRate%",
                                     fontSize = 17.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = if (savingsRate >= 0) PiggyGreen else Color(0xFFF43F5E)
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (savingsRate >= 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
                                 )
                             }
                         }
@@ -300,22 +294,23 @@ fun MonthlyWrappedDialog(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(16.dp))
-                                .background(Color(0xFF131D2E))
+                                .background(MaterialTheme.colorScheme.surfaceVariant)
+                                .border(0.6.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(16.dp))
                                 .padding(14.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(42.dp)
+                                    .size(40.dp)
                                     .clip(CircleShape)
-                                    .background(PiggyOrange.copy(alpha = 0.2f)),
+                                    .background(if (isDark) PiggyOrangeSoftDark else PiggyOrangeSoftLight),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Restaurant,
                                     contentDescription = null,
-                                    tint = PiggyOrange,
-                                    modifier = Modifier.size(22.dp)
+                                    tint = if (isDark) Color(0xFFD9AE6E) else PiggyOrange,
+                                    modifier = Modifier.size(20.dp)
                                 )
                             }
                             Spacer(modifier = Modifier.width(12.dp))
@@ -323,8 +318,8 @@ fun MonthlyWrappedDialog(
                                 Text(
                                     text = "TIÊU TỐN NHIỀU NHẤT",
                                     fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF94A3B8)
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 val topCatName = topCategory?.key ?: "Chưa có"
                                 val topCatAmount = topCategory?.value?.sumOf { it.amount } ?: 0L
@@ -332,7 +327,7 @@ fun MonthlyWrappedDialog(
                                     text = "$topCatName • ${Formatters.formatMoney(topCatAmount)}",
                                     fontSize = 14.5.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color.White
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
                         }
@@ -342,22 +337,23 @@ fun MonthlyWrappedDialog(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(16.dp))
-                                .background(Color(0xFF131D2E))
+                                .background(MaterialTheme.colorScheme.surfaceVariant)
+                                .border(0.6.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(16.dp))
                                 .padding(14.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(42.dp)
+                                    .size(40.dp)
                                     .clip(CircleShape)
-                                    .background(Color(0xFF34D399).copy(alpha = 0.2f)),
+                                    .background(if (isDark) PiggyPrimarySoftDark else PiggyPrimarySoftLight),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.CalendarMonth,
                                     contentDescription = null,
-                                    tint = Color(0xFF34D399),
-                                    modifier = Modifier.size(22.dp)
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(20.dp)
                                 )
                             }
                             Spacer(modifier = Modifier.width(12.dp))
@@ -365,8 +361,8 @@ fun MonthlyWrappedDialog(
                                 Text(
                                     text = "NGÀY CHI TIÊU ĐỈNH ĐIỂM",
                                     fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF94A3B8)
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 val topDayName = topExpenseDay?.key ?: "Chưa có"
                                 val topDayAmount = topExpenseDay?.value?.sumOf { it.amount } ?: 0L
@@ -374,15 +370,15 @@ fun MonthlyWrappedDialog(
                                     text = "$topDayName • ${Formatters.formatMoney(topDayAmount)}",
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color.White
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                             }
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(22.dp))
+                    Spacer(modifier = Modifier.height(20.dp))
 
-                    // Nút Chia sẻ Infographic
+                    // Nút Chia sẻ tổng kết
                     Button(
                         onClick = {
                             val shareText = """
@@ -404,22 +400,23 @@ fun MonthlyWrappedDialog(
                             }
                             context.startActivity(Intent.createChooser(sendIntent, "Chia sẻ tổng kết tài chính"))
                         },
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = PiggyPrimary,
-                            contentColor = Color.White
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
                         ),
-                        modifier = Modifier.fillMaxWidth(),
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 13.dp)
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Default.Share,
                             contentDescription = null,
-                            modifier = Modifier.size(19.dp)
+                            modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Chia sẻ Infographic",
+                            text = "Chia sẻ tổng kết",
                             fontSize = 14.5.sp,
                             fontWeight = FontWeight.Bold
                         )

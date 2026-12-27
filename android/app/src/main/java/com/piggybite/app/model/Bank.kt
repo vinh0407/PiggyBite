@@ -93,7 +93,7 @@ object BankDirectory {
         }
 
         // 2. Khớp chuỗi con nếu người dùng viết liền không dấu cách (chỉ áp dụng cho từ khóa >= 4 ký tự)
-        // Ví dụ: "0337244067agribank", "sacombank123456789"
+        // Ví dụ: "0123456789agribank", "sacombank123456789"
         for ((kw, bank) in SORTED_KEYWORD_PAIRS) {
             if (kw.length >= 4 && lower.contains(kw)) {
                 return bank

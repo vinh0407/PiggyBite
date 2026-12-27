@@ -46,6 +46,7 @@ import com.piggybite.app.ui.theme.PiggyPrimarySoftDark
 import com.piggybite.app.ui.theme.PiggyPrimarySoftLight
 import com.piggybite.app.ui.theme.PiggySurfaceDark
 import com.piggybite.app.ui.theme.PiggySurfaceLight
+import com.piggybite.app.ui.theme.PiggySurfaceSoftDark
 import com.piggybite.app.ui.theme.PiggyViolet
 import com.piggybite.app.ui.theme.PiggyVioletSoftDark
 import com.piggybite.app.ui.theme.PiggyVioletSoftLight
@@ -79,8 +80,8 @@ fun ActionButtonsRow(
             modifier = Modifier.weight(1f),
             label = "Quét QR",
             icon = Icons.Default.QrCodeScanner,
-            iconBg = if (isDark) PiggyPrimarySoftDark else PiggyPrimarySoftLight,
-            iconTint = if (isDark) Color(0xFF34D399) else PiggyPrimary,
+            iconBg = if (isDark) PiggySurfaceSoftDark else PiggyPrimarySoftLight,
+            iconTint = if (isDark) Color(0xFF68B89A) else PiggyPrimary,
             onClick = onScanQr
         )
 
@@ -88,8 +89,8 @@ fun ActionButtonsRow(
             modifier = Modifier.weight(1f),
             label = "Dán STK",
             icon = Icons.Default.ContentPaste,
-            iconBg = if (isDark) PiggyVioletSoftDark else PiggyVioletSoftLight,
-            iconTint = if (isDark) Color(0xFFA78BFA) else PiggyViolet,
+            iconBg = if (isDark) PiggySurfaceSoftDark else PiggyVioletSoftLight,
+            iconTint = if (isDark) Color(0xFFA69AD6) else PiggyViolet,
             onClick = onPasteStk
         )
 
@@ -97,8 +98,8 @@ fun ActionButtonsRow(
             modifier = Modifier.weight(1f),
             label = "Ghi chép",
             icon = Icons.Default.Edit,
-            iconBg = if (isDark) PiggyOrangeSoftDark else PiggyOrangeSoftLight,
-            iconTint = if (isDark) Color(0xFFFBBF24) else PiggyOrange,
+            iconBg = if (isDark) PiggySurfaceSoftDark else PiggyOrangeSoftLight,
+            iconTint = if (isDark) Color(0xFFD9AE6E) else PiggyOrange,
             onClick = onAddManual
         )
 
@@ -106,8 +107,8 @@ fun ActionButtonsRow(
             modifier = Modifier.weight(1f),
             label = "QR của tôi",
             icon = Icons.Default.QrCode,
-            iconBg = if (isDark) PiggyGreenSoftDark else PiggyGreenSoftLight,
-            iconTint = if (isDark) Color(0xFF34D399) else PiggyGreen,
+            iconBg = if (isDark) PiggySurfaceSoftDark else PiggyGreenSoftLight,
+            iconTint = if (isDark) Color(0xFF68B89A) else PiggyGreen,
             onClick = onMyQr
         )
     }

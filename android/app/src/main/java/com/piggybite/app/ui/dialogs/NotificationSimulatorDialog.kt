@@ -26,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.HelpOutline
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material3.Button
@@ -579,61 +580,80 @@ private fun NotificationItemCard(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        // AI Training & Verification (Hỏi người dùng để training AI nhận diện)
+        // AI Training & Verification (Xếp dọc thoáng, không ép chữ nút)
         if (trainedState == null) {
-            Row(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(if (isDark) Color(0xFF13233A) else Color(0xFFEFF6FF))
-                    .border(1.dp, if (isDark) Color(0xFF1E3A5F) else Color(0xFFBFDBFE), RoundedCornerShape(10.dp))
-                    .padding(horizontal = 10.dp, vertical = 7.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                    .border(0.8.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp))
+                    .padding(10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(
-                    text = "🤖 AI hỏi: Đúng là thông báo giao dịch?",
-                    fontSize = 11.5.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = if (isDark) Color(0xFF93C5FD) else Color(0xFF1D4ED8)
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Default.HelpOutline,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(15.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "Xác nhận phân loại giao dịch này?",
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
 
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     // Nút Đúng (Giao dịch)
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(if (isDark) Color(0xFF0F3927) else Color(0xFFDCFCE7))
+                            .weight(1f)
+                            .height(38.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (isDark) Color(0xFF1D2D27) else Color(0xFFE8F5EF))
                             .clickable {
                                 trainedState = true
                                 onTrain(true)
-                            }
-                            .padding(horizontal = 9.dp, vertical = 4.dp)
+                            },
+                        contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "✓ Đúng",
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = if (isDark) Color(0xFF4ADE80) else Color(0xFF15803D)
+                            text = "Đúng",
+                            fontSize = 12.5.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (isDark) DarkIncomeText else IncomeGreen,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
 
-                    // Nút Sai (Rác / Bỏ qua)
+                    // Nút Không phải (Rác / Bỏ qua)
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(if (isDark) Color(0xFF3B1E22) else Color(0xFFFEE2E2))
+                            .weight(1f)
+                            .height(38.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (isDark) Color(0xFF332023) else Color(0xFFFCECEC))
                             .clickable {
                                 trainedState = false
                                 onTrain(false)
-                            }
-                            .padding(horizontal = 9.dp, vertical = 4.dp)
+                            },
+                        contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "✕ Không phải",
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = if (isDark) Color(0xFFF87171) else Color(0xFFB91C1C)
+                            text = "Không phải",
+                            fontSize = 12.5.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (isDark) DarkExpenseText else ExpenseRed,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
                 }
@@ -642,29 +662,29 @@ private fun NotificationItemCard(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(10.dp))
                     .background(
                         if (trainedState == true) {
-                            if (isDark) Color(0xFF0F2D20) else Color(0xFFF0FDF4)
+                            if (isDark) Color(0xFF1D2D27) else Color(0xFFE8F5EF)
                         } else {
-                            if (isDark) Color(0xFF2D181B) else Color(0xFFFEF2F2)
+                            if (isDark) Color(0xFF332023) else Color(0xFFFCECEC)
                         }
                     )
-                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                    .padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
                     text = if (trainedState == true) {
-                        "✓ Đã huấn luyện AI: Nhận diện chính xác giao dịch biến động số dư"
+                        "Đã ghi nhận: Giao dịch biến động số dư"
                     } else {
-                        "✓ Đã huấn luyện AI: Tự động bỏ qua dạng tin nhắn này"
+                        "Đã ghi nhận: Bỏ qua dạng tin nhắn này"
                     },
-                    fontSize = 11.sp,
+                    fontSize = 11.5.sp,
                     fontWeight = FontWeight.Medium,
                     color = if (trainedState == true) {
-                        if (isDark) Color(0xFF4ADE80) else Color(0xFF16A34A)
+                        if (isDark) DarkIncomeText else IncomeGreen
                     } else {
-                        if (isDark) Color(0xFFF87171) else Color(0xFFDC2626)
+                        if (isDark) DarkExpenseText else ExpenseRed
                     }
                 )
             }

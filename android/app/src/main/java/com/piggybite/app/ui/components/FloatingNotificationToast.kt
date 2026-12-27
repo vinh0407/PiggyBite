@@ -156,7 +156,7 @@ fun FloatingNotificationToast(
                                 .padding(horizontal = 10.dp, vertical = 8.dp)
                         ) {
                             Text(
-                                text = "🤖 AI hỏi: Đây có phải thông báo giao dịch không?",
+                                text = "Xác nhận đây là thông báo giao dịch?",
                                 fontSize = 11.5.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF166534)
@@ -182,7 +182,9 @@ fun FloatingNotificationToast(
                                         text = "✓ Đúng (Lưu giao dịch)",
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = Color.White
+                                        color = Color.White,
+                                        maxLines = 1,
+                                        softWrap = false
                                     )
                                 }
 
@@ -203,7 +205,9 @@ fun FloatingNotificationToast(
                                         text = "✕ Không (Bỏ qua)",
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Medium,
-                                        color = TextMuted
+                                        color = TextMuted,
+                                        maxLines = 1,
+                                        softWrap = false
                                     )
                                 }
                             }

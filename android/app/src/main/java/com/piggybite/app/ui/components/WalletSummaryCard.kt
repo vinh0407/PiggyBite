@@ -152,7 +152,7 @@ fun WalletSummaryCard(
                             style = TextStyle(
                                 fontSize = 33.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color.White,
+                                color = Color(0xFFF0F2F5),
                                 letterSpacing = (-1.2).sp,
                                 fontFeatureSettings = "tnum"
                             )
@@ -206,7 +206,7 @@ fun WalletSummaryCard(
                             Icon(
                                 imageVector = Icons.Outlined.ArrowUpward,
                                 contentDescription = null,
-                                tint = Color(0xFF5CE1B8),
+                                tint = Color(0xFF68B89A),
                                 modifier = Modifier.size(13.dp)
                             )
                             Spacer(modifier = Modifier.width(3.dp))
@@ -244,7 +244,7 @@ fun WalletSummaryCard(
                             Icon(
                                 imageVector = Icons.Outlined.ArrowDownward,
                                 contentDescription = null,
-                                tint = Color(0xFFF5A3A3),
+                                tint = Color(0xFFE08B8B),
                                 modifier = Modifier.size(13.dp)
                             )
                             Spacer(modifier = Modifier.width(3.dp))
@@ -253,7 +253,7 @@ fun WalletSummaryCard(
                                 style = TextStyle(
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFFF5A3A3),
+                                    color = Color(0xFFE08B8B),
                                     fontFeatureSettings = "tnum"
                                 )
                             )

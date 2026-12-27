@@ -29,12 +29,12 @@ private val ModernLightColorScheme = lightColorScheme(
     onError = PureWhite
 )
 
-// Chế độ tối OLED (iOS Quiet Luxury Dark): Nền đen Obsidian #0A0A0B, thẻ than chì #151618, điểm nhấn Ngọc sáng #34D399
+// Chế độ tối Soft Slate Charcoal (Dịu mắt, giảm tương phản gắt)
 private val ModernDarkColorScheme = darkColorScheme(
-    primary = Color(0xFF34D399),
-    onPrimary = Color(0xFF062318),
+    primary = Color(0xFF68B89A),
+    onPrimary = Color(0xFF0E1D18),
     primaryContainer = PiggyPrimarySoftDark,
-    onPrimaryContainer = Color(0xFF34D399),
+    onPrimaryContainer = Color(0xFF68B89A),
     secondary = PiggyIvory,
     onSecondary = PiggyObsidian,
     background = PiggyBgDark,
@@ -44,7 +44,7 @@ private val ModernDarkColorScheme = darkColorScheme(
     surfaceVariant = PiggySurfaceSoftDark,
     onSurfaceVariant = PiggyMutedDark,
     outline = PiggyBorderDark,
-    error = Color(0xFFF08080),
+    error = Color(0xFFE08B8B),
     onError = Color(0xFF2B0E10)
 )
 
